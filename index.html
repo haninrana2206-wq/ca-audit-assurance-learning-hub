@@ -95,6 +95,17 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 .essay-reminder{font-size:11px;color:var(--muted);font-style:italic;margin:11px 0 0}
 @media(max-width:750px){.essay-filters{flex-direction:column;width:100%}.essay-actions{align-items:flex-start;flex-direction:column}.model-heading{align-items:flex-start;flex-direction:column}}
 
+
+.case-scenario{background:#f7fafc;border:1px solid #e4ebf1;border-radius:10px;padding:12px 14px;margin:10px 0}
+.case-scenario b,.case-task-title{font-size:12px;color:var(--navy)}
+.case-scenario p{margin:5px 0 0;font-size:12px;color:#526579}
+.case-model{margin-top:15px;border:1px solid #cbdde9;border-radius:12px;background:#f7fafc;padding:16px}
+.case-model-prose{font-size:13px;line-height:1.75;color:#40576b}
+.case-answer-section{padding:11px 0;border-bottom:1px solid #e1e9ef}
+.case-answer-section h4{font-size:12px;color:var(--navy);margin:0 0 5px}
+.case-answer-section p{font-size:13px;line-height:1.7;color:#4c6174;margin:0}
+.case-conclusion{background:#edf4f8;border-left:3px solid var(--blue);border-radius:7px;padding:12px 13px;margin-top:13px;font-size:12px;line-height:1.7;color:#40576b}
+
 </style></head><body>
 <div class="layout">
 <aside><div class="brand"><div class="logo">CA</div><div><b>CA AUDIT & ASSURANCE</b><small>LEARNING HUB · PEMBELAJARAN</small></div></div>
@@ -155,7 +166,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <div id="essayList" class="essay-list"></div><div id="essayEmpty" class="empty">Tidak ada soal esai yang cocok.</div>
 </div>
 <div id="practiceCase" class="practice-panel">
-<div class="section-head"><div><h2>Studi Kasus Terpadu</h2><p>Analisis fakta, identifikasi risiko dan asersi, rancang prosedur, lalu simpulkan dampak pada pelaporan.</p></div><input id="caseSearch" class="search" type="search" placeholder="Cari studi kasus atau SA…"></div>
+<div class="section-head"><div><h2>Studi Kasus Terpadu</h2><p>Baca skenario, tulis analisis sendiri, lalu buka jawaban model lengkap dan langkah penyelesaiannya.</p></div><div class="essay-filters"><select id="caseLoFilter" class="search" aria-label="Filter LO studi kasus"><option value="">Semua LO</option><option value="LO-1">LO-1 · Etika dan profesional</option><option value="LO-2">LO-2 · Penerimaan perikatan</option><option value="LO-3">LO-3 · Pengendalian mutu</option><option value="LO-4">LO-4 · Perencanaan dan risiko</option><option value="LO-5">LO-5 · Bukti dan pelaporan</option></select><input id="caseSearch" class="search" type="search" placeholder="Cari studi kasus atau SA…"></div></div><div class="callout"><b>Petunjuk pengerjaan:</b> Tulis jawaban analisis minimal 80 karakter. Jangan hanya menulis nomor SA. Jelaskan fakta yang menjadi risiko, asersi terdampak, prosedur dan bukti yang dibutuhkan, evaluasi hasil, serta kesimpulan auditor. Setelah itu tekan <b>Buka jawaban model</b>.</div>
 <div id="caseList" class="case-list"></div><div id="caseEmpty" class="empty">Tidak ada studi kasus yang cocok.</div>
 </div>
 <div class="callout">
@@ -321,13 +332,55 @@ const practiceData = window.LATIHAN_CA || {mcq:[],essays:[],cases:[]};
    empty.style.display=n?"none":"block";
   });
  }
+ function caseMethod(c){
+  return [
+   "Baca skenario dan pisahkan fakta penting dari asumsi. Tandai angka, tanggal, pihak terkait, perubahan proses, tekanan manajemen, dan bukti yang tidak konsisten.",
+   "Identifikasi risiko salah saji material atau risiko perikatan. Hubungkan risiko dengan akun dan asersi yang relevan, misalnya keberadaan, kelengkapan, penilaian, hak dan kewajiban, keterjadian, atau cut-off.",
+   "Tentukan Standar Audit yang relevan dan jelaskan kaitannya dengan fakta. Hindari hanya menuliskan nomor SA tanpa menerangkan penerapannya.",
+   "Rancang prosedur audit yang spesifik: apa yang diperiksa, sumber bukti, periode atau sampel, dan bagaimana auditor akan memastikan bukti cukup serta tepat.",
+   "Evaluasi hasil prosedur, akumulasikan salah saji bila ada, pertimbangkan komunikasi kepada manajemen/tata kelola, lalu simpulkan dampak terhadap laporan auditor atau kelanjutan perikatan."
+  ];
+ }
+ function caseModelAnswer(c){
+  const opening="Berdasarkan fakta dalam skenario, auditor tidak boleh langsung menerima penjelasan manajemen. Auditor perlu menghubungkan kondisi yang ditemukan dengan risiko, asersi laporan keuangan, bukti yang diperlukan, dan ketentuan Standar Audit yang relevan.";
+  const sections=c.answer.map((answer,j)=>{
+   const heading=c.tasks[j]||("Analisis tahap "+(j+1));
+   return '<section class="case-answer-section"><h4>'+(j+1)+'. '+esc(heading)+'</h4><p>'+esc(answer)+'</p></section>';
+  }).join("");
+  const conclusion="Kesimpulan akhir harus didasarkan pada hasil prosedur dan bukti yang diperoleh. Jika terdapat salah saji, auditor meminta koreksi dan mengevaluasi dampak individual maupun agregat. Jika bukti tidak dapat diperoleh, auditor menilai dampak pembatasan terhadap kesimpulan dan opini. Hal signifikan dikomunikasikan kepada pihak yang tepat dan seluruh pertimbangan didokumentasikan.";
+  return '<div class="model-intro"><b>Kerangka analisis:</b> '+esc(opening)+'</div>'+sections+'<div class="case-conclusion"><b>Penarikan kesimpulan:</b> '+esc(conclusion)+'</div>';
+ }
  function renderCases(){
-  caseList.innerHTML=practiceData.cases.map((c,i)=>`<article class="case-card" data-case-card="${i}" data-search="${esc((c.title+" "+c.sa+" "+c.los+" "+c.scenario).toLowerCase())}">
+  caseList.innerHTML=practiceData.cases.map((c,i)=>`<article class="case-card" data-case-card="${i}" data-lo="${esc(c.los)}" data-search="${esc((c.title+" "+c.sa+" "+c.los+" "+c.scenario+" "+c.tasks.join(" ")).toLowerCase())}">
    <div class="case-top"><span class="lo">${esc(c.los)}</span><span class="pill">Studi kasus ${String(i+1).padStart(2,"0")}</span></div>
-   <h3>${esc(c.title)}</h3><div class="case-meta">${esc(c.sa)}</div><p><b>Skenario:</b> ${esc(c.scenario)}</p>
-   <b style="font-size:12px;color:var(--navy)">Tugas analisis</b><ol class="case-tasks">${c.tasks.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
-   <details class="answer-details"><summary>Buka analisis dan contoh jawaban</summary><div class="model-answer"><ol>${c.answer.map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div></details>
+   <h3>${esc(c.title)}</h3><div class="case-meta">Standar terkait: ${esc(c.sa)}</div>
+   <div class="case-scenario"><b>Skenario kasus</b><p>${esc(c.scenario)}</p></div>
+   <b class="case-task-title">Tugas analisis</b><ol class="case-tasks">${c.tasks.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+   <label class="essay-response-label" for="case-response-${i}">Tulis analisis dan jawabanmu di sini</label>
+   <textarea class="essay-response case-response" id="case-response-${i}" rows="6" placeholder="Tuliskan: (1) fakta dan risiko, (2) asersi terdampak, (3) SA terkait, (4) prosedur dan bukti, (5) evaluasi serta kesimpulan."></textarea>
+   <div class="essay-actions"><span class="essay-length" id="case-length-${i}">0 karakter · minimal 80 karakter untuk membuka jawaban model</span><button class="essay-reveal case-reveal" data-case-reveal="${i}" disabled>Buka jawaban model</button></div>
+   <div class="essay-message" id="case-message-${i}" aria-live="polite"></div>
+   <section class="case-model" id="case-model-${i}" hidden>
+    <div class="model-heading"><b>Jawaban dan analisis lengkap</b><span class="pill">Contoh penyelesaian</span></div>
+    <div class="case-model-prose">${caseModelAnswer(c)}</div>
+    <div class="answer-method"><h4>Cara menjawab studi kasus seperti ini</h4><ol>${caseMethod(c).map(x=>'<li>'+esc(x)+'</li>').join("")}</ol></div>
+    <details class="answer-details"><summary>Poin evaluasi jawabanmu</summary><div class="model-answer"><p>Gunakan daftar ini untuk membandingkan jawabanmu:</p><ol>${c.answer.map((x,j)=>'<li><b>'+esc(c.tasks[j]||("Aspek "+(j+1)))+':</b> '+esc(x)+'</li>').join("")}</ol></div></details>
+    <p class="essay-reminder">Jawaban model bukan satu-satunya redaksi yang benar. Jawaban berbeda dapat memperoleh hasil baik selama fakta, risiko, standar, prosedur, bukti, dan kesimpulannya logis serta sesuai ketentuan.</p>
+   </section>
   </article>`).join("");
+  caseList.querySelectorAll(".case-response").forEach(area=>area.addEventListener("input",()=>{
+   const i=area.id.split("-").pop(),count=area.value.trim().length;
+   document.getElementById("case-length-"+i).textContent=count+" karakter · "+(count>=80?"siap membuka jawaban model":"minimal 80 karakter untuk membuka jawaban model");
+   document.querySelector('[data-case-reveal="'+i+'"]').disabled=count<80;
+   document.getElementById("case-message-"+i).textContent="";
+  }));
+  caseList.querySelectorAll("[data-case-reveal]").forEach(btn=>btn.addEventListener("click",()=>{
+   const i=Number(btn.dataset.caseReveal),area=document.getElementById("case-response-"+i),model=document.getElementById("case-model-"+i),message=document.getElementById("case-message-"+i);
+   if(area.value.trim().length<80){message.textContent="Coba tulis analisis kasusmu terlebih dahulu (minimal 80 karakter).";return;}
+   model.hidden=false;btn.textContent="Jawaban model sudah dibuka";btn.disabled=true;
+   message.textContent="Sekarang bandingkan analisismu dengan jawaban model, langkah penyelesaian, dan poin evaluasi.";
+   model.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }));
  }
  function showPracticeTab(name){
   document.querySelectorAll(".practice-tab").forEach(b=>b.classList.toggle("active",b.dataset.practiceTab===name));
@@ -347,7 +400,15 @@ const practiceData = window.LATIHAN_CA || {mcq:[],essays:[],cases:[]};
   input.addEventListener("input",apply);lo.addEventListener("change",apply);
  }
  filterEssays();
- filterList("caseSearch","[data-case-card]","caseEmpty");
+ function filterCases(){
+  const input=document.getElementById("caseSearch"),lo=document.getElementById("caseLoFilter"),empty=document.getElementById("caseEmpty");
+  function apply(){const term=input.value.trim().toLowerCase(),selected=lo.value;let n=0;
+   document.querySelectorAll("[data-case-card]").forEach(card=>{const ok=(!term||card.dataset.search.includes(term))&&(!selected||card.dataset.lo.includes(selected));card.style.display=ok?"":"none";if(ok)n++;});
+   empty.style.display=n?"none":"block";
+  }
+  input.addEventListener("input",apply);lo.addEventListener("change",apply);
+ }
+ filterCases();
  document.getElementById("mcqEmpty").style.display="none";document.getElementById("essayEmpty").style.display="none";document.getElementById("caseEmpty").style.display="none";
 })();
 
