@@ -133,7 +133,19 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 #detail .modal-body h3{font-size:13px;letter-spacing:.01em}
 #detail .modal-body p{font-size:13px;line-height:1.75;color:#42576a}
 
-\n.session-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}\n.session-tab{border:1px solid var(--line);background:#fff;color:#40586c;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:800;cursor:pointer;min-width:112px;text-align:left}\n.session-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}\n.session-tab small{display:block;margin-top:3px;font-size:10px;font-weight:600;opacity:.75}\n.session-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;flex-wrap:wrap}\n.session-actions .practice-footnote{flex:1;min-width:230px}\n.practice-action:disabled{opacity:.45;cursor:not-allowed}\n.standar-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.case-model-prose{display:grid;gap:8px}\n.case-answer-section{padding:9px 0;border-bottom:1px solid #e5ebf0}\n.case-answer-section h4{margin:0 0 5px;color:var(--navy);font-size:12px}\n.case-answer-section p{margin:0;font-size:12px;line-height:1.7;color:#4d6174}\n.case-conclusion{margin-top:12px;padding:12px 14px;background:#edf4f8;border-radius:9px;font-size:12px;line-height:1.7;color:#38546a}\n@media(max-width:520px){.session-actions{align-items:stretch}.session-actions>div{display:grid;grid-template-columns:1fr}.session-actions button{width:100%;margin:3px 0}.session-tab{flex:1 1 30%;min-width:0}.standar-compare{grid-template-columns:1fr}}\n</style></head><body>
+\n.session-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}\n.session-tab{border:1px solid var(--line);background:#fff;color:#40586c;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:800;cursor:pointer;min-width:112px;text-align:left}\n.session-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}\n.session-tab small{display:block;margin-top:3px;font-size:10px;font-weight:600;opacity:.75}\n.session-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;flex-wrap:wrap}\n.session-actions .practice-footnote{flex:1;min-width:230px}\n.practice-action:disabled{opacity:.45;cursor:not-allowed}\n.standar-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.case-model-prose{display:grid;gap:8px}\n.case-answer-section{padding:9px 0;border-bottom:1px solid #e5ebf0}\n.case-answer-section h4{margin:0 0 5px;color:var(--navy);font-size:12px}\n.case-answer-section p{margin:0;font-size:12px;line-height:1.7;color:#4d6174}\n.case-conclusion{margin-top:12px;padding:12px 14px;background:#edf4f8;border-radius:9px;font-size:12px;line-height:1.7;color:#38546a}\n@media(max-width:520px){.session-actions{align-items:stretch}.session-actions>div{display:grid;grid-template-columns:1fr}.session-actions button{width:100%;margin:3px 0}.session-tab{flex:1 1 30%;min-width:0}.standar-compare{grid-template-columns:1fr}}\n
+.isu-question .isu-prompt{font-size:13px;line-height:1.75;color:#43596d;margin:9px 0 10px}
+.isu-related{font-size:11px;line-height:1.6;color:#64778a;margin:8px 0}
+.isu-model{margin-top:14px;border:1px solid #cbdde9;border-radius:12px;background:#f7fafc;padding:16px}
+.isu-model>ol{padding-left:20px;margin:10px 0}
+.isu-model>ol>li{font-size:13px;line-height:1.75;color:#40576b;margin:8px 0}
+.isu-model .case-answer-section{padding:12px 0}
+.isu-model .answer-method{margin-top:12px}
+.isu-model .essay-reminder{font-size:11px;line-height:1.6;color:#66798a;margin:12px 0 0}
+#isuEssayPanel,#isuCasePanel{display:none}
+#isuEssayPanel.active,#isuCasePanel.active{display:block}
+@media(max-width:650px){.isu-model{padding:12px}.isu-question .essay-response{min-height:150px}}
+</style></head><body>
 <div class="layout">
 <aside><div class="brand"><div class="logo">CA</div><div><b>CA AUDIT & ASSURANCE</b><small>LEARNING HUB · PEMBELAJARAN</small></div></div>
 <div class="navlabel">Menu belajar</div><nav id="nav">
@@ -142,6 +154,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <button data-page="sa"><span class="ico">§</span>Standar Audit</button>
 <button data-page="flashcards"><span class="ico">▣</span>Hafalan SA</button>
 <button data-page="practice"><span class="ico">✎</span>Latihan Soal</button>
+<button data-page="isu-terkini"><span class="ico">✦</span>Isu Terkini 2027</button>
 </nav><div class="aside-note">Catatan belajar orisinal. Gunakan naskah resmi dan bahan kelompok sebagai bacaan utama.</div></aside>
 <main><div class="topbar"><div class="crumb">Learning Hub / <b id="crumb">Dashboard</b></div><div class="user">Persiapan Ujian CA IAI · Audit & Asurans</div></div>
 <div class="content">
@@ -174,6 +187,56 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
  <div class="panel"><h3>SA 800 vs SA 805 vs SA 810</h3><p><b>SA 800:</b> laporan keuangan dengan kerangka bertujuan khusus. <b>SA 805:</b> audit satu laporan atau unsur, akun, atau pos tertentu. <b>SA 810:</b> pelaporan atas ikhtisar laporan keuangan auditan.</p></div>
 </div>
 <div class="callout"><b>Catatan penggunaan standar:</b> Ringkasan dan contoh kasus di halaman ini ditulis ulang untuk tujuan belajar, bukan salinan lengkap naskah SA. Cocokkan ketentuan rinci, revisi, dan tanggal efektif dengan <a href="https://iapi.or.id/cpt-special-content/standar-audit-sa/" target="_blank" rel="noopener">daftar Standar Audit resmi IAPI</a>. Terutama perhatikan SA 315 dan SA 600 yang memiliki pembaruan versi. Setiap contoh merupakan ilustrasi orisinal, bukan soal atau kasus resmi.</div>
+</section>
+
+<section class="page" id="isu-terkini">
+ <div class="hero" style="margin-bottom:18px">
+  <div class="eyebrow">Modul pengayaan · Ujian CA Januari 2027</div>
+  <h1>Isu Terkini 2027: PSAK 118 dan SPK</h1>
+  <p>Modul terpisah dari 37 Standar Audit. Fokusnya adalah memahami dampak standar pelaporan baru terhadap risiko, bukti, penilaian, dan perikatan asurans.</p>
+  <div class="actions"><span class="pill">6 esai analitis</span><span class="pill">6 studi kasus</span><span class="pill">Jawaban terkunci sampai kamu mencoba</span></div>
+ </div>
+ <div class="grid2" style="margin-bottom:14px">
+  <div class="panel">
+   <h3>PSAK 118 · Penyajian dan Pengungkapan dalam Laporan Keuangan</h3>
+   <p>Efektif 1 Januari 2027. Perhatikan klasifikasi penghasilan dan beban ke kategori operasi, investasi, dan pendanaan; subtotal laba operasi dan laba sebelum pendanaan dan pajak penghasilan; UKTM; serta agregasi dan disagregasi.</p>
+  </div>
+  <div class="panel">
+   <h3>SPK · PSPK 1 dan PSPK 2</h3>
+   <p>Efektif 1 Januari 2027. PSPK 1 mengatur pengungkapan informasi keuangan terkait keberlanjutan secara umum; PSPK 2 berfokus pada pengungkapan terkait iklim. Pahami tata kelola, strategi, manajemen risiko, metrik, target, dan keterlacakan data.</p>
+  </div>
+ </div>
+ <div class="callout">
+  <b>Pembaruan yang perlu kamu ketahui per 19 Desember 2026:</b> IAI mengumumkan pengesahan amendemen PSPK 2, revisi PSPK 1 dan PSPK 2, serta Panduan Berbasis Industri pada 9 Desember 2026. Ketentuan tersebut berlaku efektif 1 Januari 2027 dengan penerapan dini diperkenankan. Panduan berbasis industri tahap pertama mencakup perbankan komersial, kimia, logam dan pertambangan, batu bara, serta pengembang perumahan. Panduan membantu mengidentifikasi isu dan metrik relevan, bukan daftar pengungkapan yang otomatis wajib diterapkan.
+ </div>
+ <div class="callout">
+  <b>Catatan untuk ujian:</b> Modul ini adalah materi pengayaan berbasis perkembangan standar dan kompetensi dalam silabus Audit & Assurance. Penambahan materi tidak berarti IAI telah mengumumkan bahwa topik ini pasti keluar. Prioritaskan silabus resmi dan gunakan soal berikut untuk melatih analisis audit/asurans.
+ </div>
+ <div class="practice-tabs" role="tablist" aria-label="Jenis latihan isu terkini">
+  <button class="practice-tab active" data-isu-tab="essays">Esai analitis <span>6 soal</span></button>
+  <button class="practice-tab" data-isu-tab="cases">Studi kasus <span>6 kasus</span></button>
+ </div>
+ <div id="isuEssayPanel" class="practice-panel active">
+  <div class="section-head"><div><h2>Esai PSAK 118 dan SPK</h2><p>Jawablah dengan prinsip, risiko, prosedur atau evaluasi, lalu simpulkan implikasinya bagi auditor/praktisi asurans.</p></div></div>
+  <div class="callout"><b>Cara mengerjakan:</b> Tuliskan jawaban minimal 40 karakter. Setelah menekan tombol kirim, jawaban model dan pembahasan akan terbuka. Tidak ada penilaian otomatis atas isi jawaban.</div>
+  <div id="isuEssayProgress" class="quiz-result">Jawaban ditulis: 0/6 esai · jawaban model dibuka: 0/6</div>
+  <div id="isuEssayList" class="essay-list"></div>
+ </div>
+ <div id="isuCasePanel" class="practice-panel">
+  <div class="section-head"><div><h2>Studi kasus PSAK 118 dan SPK</h2><p>Kasus menguji pengenalan masalah, penilaian risiko, prosedur, bukti, pengungkapan, dan kesimpulan asurans/audit.</p></div></div>
+  <div class="callout"><b>Cara mengerjakan:</b> Tuliskan analisis minimal 80 karakter dengan menghubungkan fakta, persyaratan, risiko, bukti, dan kesimpulan. Jawaban lengkap baru terbuka setelah kamu mencoba menjawab.</div>
+  <div id="isuCaseProgress" class="quiz-result">Analisis ditulis: 0/6 kasus · jawaban model dibuka: 0/6</div>
+  <div id="isuCaseList" class="case-list"></div>
+ </div>
+ <div class="section-head"><div><h2>Rujukan resmi untuk pendalaman</h2><p>Periksa naskah dan pembaruan yang berlaku; soal dalam modul ini adalah latihan orisinal.</p></div></div>
+ <div class="dl-grid">
+  <a href="https://web.iaiglobal.or.id/Berita-IAI/detail/pengesahan_psak_118_penyajian_dan_pengungkapan_dalam_laporan_keuangan" target="_blank" rel="noopener">PSAK 118 – pengesahan dan pokok perubahan ↗</a>
+  <a href="https://web.iaiglobal.or.id/Berita-IAI/detail/standar_pengungkapan_keberlanjutan_efektif_per_1_januari_2027" target="_blank" rel="noopener">PSPK 1 dan PSPK 2 – tanggal efektif ↗</a>
+  <a href="https://web.iaiglobal.or.id/Berita-IAI/detail/pengesahan_amendemen_pspk_2_revisi_pspk_1_dan_pspk_2_serta_panduan_berbasis_industri" target="_blank" rel="noopener">Pembaruan SPK – 9 Desember 2026 ↗</a>
+  <a href="https://iapi.or.id/de_sakb_5000/" target="_blank" rel="noopener">Draf Eksposur SAKb 5000 – IAPI ↗</a>
+  <a href="https://web.iaiglobal.or.id/assets/materi/Sertifikasi/silabus/Pemutakhiran%20Silabus%20Ujian%20CA%202024%20%28Profesional%29.pdf" target="_blank" rel="noopener">Silabus Ujian CA Tingkat Profesional ↗</a>
+ </div>
+ <div class="callout"><b>Perbedaan penting:</b> PSAK 118 serta PSPK 1 dan PSPK 2 adalah standar pelaporan oleh entitas. Standar/perikatan asurans mengatur pekerjaan praktisi yang memberikan keyakinan atas informasi. Audit laporan keuangan tidak otomatis mencakup seluruh pengungkapan keberlanjutan. Draf Eksposur SAKb 5000 di tautan IAPI harus diperlakukan sebagai draf sampai ada pengesahan final yang berlaku.</div>
 </section>
 
 <section class="page" id="flashcards">
@@ -261,9 +324,11 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <script src="./studi-kasus-tambahan.js"></script>
 <script src="./latihan-sesi.js"></script>
 <script src="./practice-engine.js"></script>
+<script src="./isu-terkini-2027.js"></script>
+<script src="./isu-terkini-engine.js"></script>
 <dialog id="detail"><div class="modal-head"><span id="mCode" class="code"></span><button class="modal-close" id="mClose">Tutup ✕</button><h2 id="mTitle"></h2></div><div class="modal-body" id="mBody"></div><div class="modal-foot"><small>Gunakan naskah sumber dan standar yang berlaku untuk pendalaman.</small><button id="mDone">Selesai</button></div></dialog>
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal','isu-terkini':'Isu Terkini 2027'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function openChapter(id){showPage('book');const el=document.getElementById('chapter-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 const dlg=document.getElementById('detail'),mCode=document.getElementById('mCode'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody');
