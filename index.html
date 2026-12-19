@@ -74,6 +74,27 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 @media(max-width:850px){.practice-toolbar{grid-template-columns:1fr 1fr}.practice-toolbar .search:first-child{grid-column:1/-1}}
 @media(max-width:520px){.practice-toolbar{grid-template-columns:1fr}.practice-toolbar .search:first-child{grid-column:auto}}
 
+
+.essay-filters{display:flex;gap:8px;width:min(580px,100%)}.essay-filters .search{min-width:0}
+.essay-response-label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:12px 0 6px}
+.essay-response{display:block;width:100%;resize:vertical;border:1px solid #cbd8e2;border-radius:10px;padding:12px 13px;color:var(--ink);font:13px/1.6 inherit;min-height:115px;background:#fcfdfe;outline:none}
+.essay-response:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2d6b931a}
+.essay-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.essay-length{font-size:10px;color:var(--muted)}
+.essay-reveal{border:0;border-radius:9px;padding:9px 12px;background:var(--navy);color:white;font-size:11px;font-weight:800;cursor:pointer}
+.essay-reveal:disabled{opacity:.4;cursor:not-allowed}
+.essay-message{font-size:11px;color:#35617d;margin-top:7px;min-height:0}
+.essay-model{margin-top:15px;border:1px solid #cbdde9;border-radius:12px;background:#f7fafc;padding:16px}
+.model-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--navy);font-size:13px;margin-bottom:12px}
+.model-prose{color:#40576b;font-size:13px;line-height:1.75}
+.model-prose p{margin:8px 0}
+.model-intro{background:#edf4f8;border-left:3px solid var(--blue);padding:11px 13px;border-radius:7px;margin-bottom:12px}
+.answer-method{background:white;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:13px}
+.answer-method h4{font-size:12px;color:var(--navy);margin:0 0 7px}
+.answer-method ol{margin:0;padding-left:19px}.answer-method li{font-size:12px;color:#526579;margin:5px 0}
+.essay-reminder{font-size:11px;color:var(--muted);font-style:italic;margin:11px 0 0}
+@media(max-width:750px){.essay-filters{flex-direction:column;width:100%}.essay-actions{align-items:flex-start;flex-direction:column}.model-heading{align-items:flex-start;flex-direction:column}}
+
 </style></head><body>
 <div class="layout">
 <aside><div class="brand"><div class="logo">CA</div><div><b>CA AUDIT & ASSURANCE</b><small>LEARNING HUB · PEMBELAJARAN</small></div></div>
@@ -130,7 +151,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <div id="mcqEmpty" class="empty">Tidak ada soal yang cocok dengan pencarian atau filter.</div>
 </div>
 <div id="practiceEssay" class="practice-panel">
-<div class="section-head"><div><h2>Latihan Esai</h2><p>Jawab dengan struktur isu, standar yang relevan, analisis, prosedur, dan kesimpulan.</p></div><input id="essaySearch" class="search" type="search" placeholder="Cari topik esai…"></div>
+<div class="section-head"><div><h2>Latihan Esai berdasarkan LO</h2><p>Tulis jawabanmu terlebih dahulu. Contoh jawaban lengkap dan cara menjawab baru terbuka setelah kamu mencoba.</p></div><div class="essay-filters"><select id="essayLoFilter" class="search" aria-label="Filter tujuan pembelajaran"><option value="">Semua LO</option><option value="LO-1">LO-1 · Regulasi, profesional dan etika</option><option value="LO-2">LO-2 · Penerimaan dan pengelolaan perikatan</option><option value="LO-3">LO-3 · Pengendalian mutu</option><option value="LO-4">LO-4 · Perencanaan perikatan</option><option value="LO-5">LO-5 · Kesimpulan dan pelaporan</option></select><input id="essaySearch" class="search" type="search" placeholder="Cari topik esai atau SA…"></div></div><div class="callout"><b>Petunjuk:</b> Jawablah dengan bahasamu sendiri pada kotak yang tersedia. Setelah selesai menulis minimal 40 karakter, tekan <b>Lihat contoh jawaban</b>. Sistem ini tidak memberi nilai otomatis pada isi esaimu; gunakan contoh dan poin evaluasi untuk menilai kelengkapan jawaban.</div>
 <div id="essayList" class="essay-list"></div><div id="essayEmpty" class="empty">Tidak ada soal esai yang cocok.</div>
 </div>
 <div id="practiceCase" class="practice-panel">
@@ -227,11 +248,66 @@ const practiceData = window.LATIHAN_CA || {mcq:[],essays:[],cases:[]};
   });
   document.getElementById("mcqEmpty").style.display=visible?"none":"block";
  }
+ function essayLoKey(value){
+  const match=String(value||"").match(/LO-([1-5])/);
+  return match?"LO-"+match[1]:"";
+ }
+ function essayModelConclusion(e){
+  const lo=essayLoKey(e.lo);
+  if(lo==="LO-1") return "Dengan demikian, jawaban harus menunjukkan bahwa auditor bertindak sesuai prinsip etika, independensi, skeptisisme profesional, dan ketentuan standar. Keputusan auditor harus didasarkan pada fakta, bukti, serta kewajiban profesional, bukan semata-mata permintaan klien.";
+  if(lo==="LO-2") return "Dengan demikian, perikatan hanya diterima dan dilanjutkan apabila prasyarat, independensi, kompetensi, sumber daya, serta risiko dapat dikelola secara memadai. Semua kesepakatan dan keputusan penting perlu dikomunikasikan dan didokumentasikan.";
+  if(lo==="LO-3") return "Dengan demikian, mutu bukan hanya pemeriksaan akhir, melainkan tanggung jawab yang dibangun melalui kepemimpinan, sumber daya, supervisi, konsultasi, dokumentasi, pemantauan, dan tindakan perbaikan yang efektif.";
+  if(lo==="LO-4") return "Dengan demikian, auditor harus menghubungkan pemahaman entitas dan penilaian risiko dengan strategi serta prosedur audit yang tepat. Sifat, saat, dan luas prosedur ditentukan oleh risiko dan bukti yang dibutuhkan, lalu didokumentasikan dan diperbarui bila keadaan berubah.";
+  return "Dengan demikian, kesimpulan dan laporan auditor harus ditopang bukti yang cukup dan tepat, mempertimbangkan materialitas serta dampak salah saji, dan mengikuti persyaratan standar yang relevan. Auditor harus mengomunikasikan hal penting dan menjelaskan dampaknya secara tepat dalam laporan.";
+ }
+ function essayMethod(e){
+  const text=(e.t+" "+e.lo).toLowerCase();
+  if(text.includes("hitung")||text.includes("materialitas numerik")||text.includes("rp8 miliar")||text.includes("rp12 miliar")){
+   return ["Tulis rumus atau dasar perhitungan terlebih dahulu.","Masukkan angka dari soal dan tunjukkan setiap langkah hitung.","Tuliskan hasil dengan satuan yang benar.","Jelaskan arti hasil tersebut bagi keputusan atau prosedur audit.","Tutup dengan asumsi dan keterbatasan; persentase dalam soal latihan bukan angka wajib yang ditetapkan SA."];
+  }
+  if(text.includes("bandingkan")||text.includes("perbedaan")){
+   return ["Sebutkan konsep yang dibandingkan dan definisikan masing-masing.","Jelaskan kriteria pembeda utama, bukan hanya mengulang istilah.","Berikan contoh singkat agar perbedaannya terlihat.","Hubungkan dengan SA yang relevan dan simpulkan kapan masing-masing digunakan."];
+  }
+  return ["Jawab inti pertanyaan pada kalimat pembuka; jangan langsung menulis teori yang tidak diminta.","Sebutkan prinsip, tanggung jawab, atau SA yang relevan.","Terapkan prinsip tersebut pada fakta atau konteks pertanyaan.","Uraikan tindakan auditor secara berurutan: memahami masalah, menilai risiko, memperoleh bukti, mengevaluasi hasil, dan berkomunikasi bila relevan.","Tutup dengan kesimpulan yang tegas dan konsekuensi terhadap perikatan atau laporan auditor."];
+ }
+ function essayModelText(e){
+  const intro=essayLoKey(e.lo)==="LO-1"?"Isu pada soal ini perlu dianalisis dari sudut tanggung jawab profesional, etika, dan standar yang berlaku. Auditor harus mempertahankan objektivitas serta mendasarkan tindakan pada fakta dan bukti.":essayLoKey(e.lo)==="LO-2"?"Dalam menilai perikatan, firma audit harus mempertimbangkan apakah penugasan dapat dilakukan sesuai standar, etika, dan sumber daya yang tersedia. Keputusan tidak boleh hanya didasarkan pada kepentingan komersial.":essayLoKey(e.lo)==="LO-3"?"Pengendalian mutu harus dirancang dan dijalankan agar setiap perikatan memenuhi standar profesional. Mutu merupakan tanggung jawab seluruh firma, dengan peran kepemimpinan dan rekan perikatan yang jelas.":essayLoKey(e.lo)==="LO-4"?"Perencanaan audit dimulai dengan memahami entitas dan lingkungannya, kemudian mengidentifikasi serta menilai risiko salah saji material. Hasil penilaian tersebut menjadi dasar pemilihan strategi dan prosedur audit.":"Untuk menyimpulkan dan melaporkan hasil audit, auditor harus mengevaluasi seluruh bukti yang relevan, mempertimbangkan salah saji secara individual dan agregat, serta menerapkan persyaratan pelaporan yang tepat.";
+  const labels=["Pertama","Kedua","Selanjutnya","Berikutnya","Selain itu","Pada tahap akhir"];
+  const body=e.p.map((p,j)=>'<p><b>'+labels[j%labels.length]+'.</b> '+esc(p)+'</p>').join("");
+  const standards=e.sa?'<p><b>Standar yang perlu dikaitkan:</b> '+esc(e.sa)+'. Sebutkan standar sesuai isu yang dibahas dan jelaskan penerapannya; jangan hanya menuliskan nomor SA.</p>':"";
+  return '<div class="model-intro">'+esc(intro)+'</div>'+body+standards+'<p><b>Kesimpulan:</b> '+esc(essayModelConclusion(e))+'</p>';
+ }
  function renderEssays(){
-  essayList.innerHTML=practiceData.essays.map((e,i)=>`<article class="essay-card" data-essay-card="${i}" data-search="${esc((e.lo+" "+e.t+" "+e.sa).toLowerCase())}">
-   <div class="essay-top"><span class="lo">${esc(e.lo)}</span><span class="pill">${esc(e.sa)}</span></div><h3>Esai ${String(i+1).padStart(2,"0")} · ${esc(e.t)}</h3>
-   <details class="answer-details"><summary>Lihat kerangka jawaban dan poin penilaian</summary><div class="model-answer"><ol>${e.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div></details>
+  essayList.innerHTML=practiceData.essays.map((e,i)=>`<article class="essay-card" data-essay-card="${i}" data-lo="${essayLoKey(e.lo)}" data-search="${esc((e.lo+" "+e.t+" "+e.sa).toLowerCase())}">
+   <div class="essay-top"><span class="lo">${esc(e.lo)}</span><span class="pill">${esc(e.sa)}</span></div>
+   <h3>Esai ${String(i+1).padStart(2,"0")} · ${esc(e.t)}</h3>
+   <label class="essay-response-label" for="essay-response-${i}">Tulis jawabanmu di sini</label>
+   <textarea class="essay-response" id="essay-response-${i}" rows="5" placeholder="Susun jawaban dengan kalimat sendiri. Sertakan prinsip/SA yang relevan, penerapan pada soal, analisis, dan kesimpulan."></textarea>
+   <div class="essay-actions"><span class="essay-length" id="essay-length-${i}">0 karakter · minimal 40 karakter untuk membuka pembahasan</span><button class="essay-reveal" data-essay-reveal="${i}" disabled>Lihat contoh jawaban</button></div>
+   <div class="essay-message" id="essay-message-${i}" aria-live="polite"></div>
+   <section class="essay-model" id="essay-model-${i}" hidden>
+    <div class="model-heading"><b>Contoh jawaban lengkap</b><span class="pill">Bandingkan dengan jawabanmu</span></div>
+    <div class="model-prose">${essayModelText(e)}</div>
+    <div class="answer-method"><h4>Cara menyusun jawaban seperti ini</h4><ol>${essayMethod(e).map(x=>'<li>'+esc(x)+'</li>').join("")}</ol></div>
+    <details class="answer-details"><summary>Poin evaluasi mandiri</summary><div class="model-answer"><p>Periksa apakah jawabanmu sudah mencakup hal-hal berikut:</p><ol>${e.p.map(p=>'<li>'+esc(p)+'</li>').join("")}</ol></div></details>
+    <p class="essay-reminder">Contoh ini adalah salah satu model jawaban. Redaksi dapat berbeda selama analisis, penerapan standar, dan kesimpulannya tepat serta didukung fakta.</p>
+   </section>
   </article>`).join("");
+  essayList.querySelectorAll(".essay-response").forEach(area=>{
+   area.addEventListener("input",()=>{
+    const i=area.id.split("-").pop(),count=area.value.trim().length;
+    document.getElementById("essay-length-"+i).textContent=count+" karakter · "+(count>=40?"siap membuka pembahasan":"minimal 40 karakter untuk membuka pembahasan");
+    document.querySelector('[data-essay-reveal="'+i+'"]').disabled=count<40;
+    document.getElementById("essay-message-"+i).textContent="";
+   });
+  });
+  essayList.querySelectorAll("[data-essay-reveal]").forEach(btn=>btn.addEventListener("click",()=>{
+   const i=Number(btn.dataset.essayReveal),area=document.getElementById("essay-response-"+i),model=document.getElementById("essay-model-"+i),message=document.getElementById("essay-message-"+i);
+   if(area.value.trim().length<40){message.textContent="Coba tulis jawabanmu terlebih dahulu (minimal 40 karakter).";return;}
+   model.hidden=false;btn.textContent="Contoh jawaban sudah dibuka";btn.disabled=true;
+   message.textContent="Bagus, jawabanmu sudah dicoba. Bandingkan isi, alur analisis, penggunaan SA, dan kesimpulanmu dengan contoh berikut.";
+   model.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }));
  }
  function filterList(inputId,cardSelector,emptyId){
   const input=document.getElementById(inputId),empty=document.getElementById(emptyId);
@@ -257,7 +333,15 @@ const practiceData = window.LATIHAN_CA || {mcq:[],essays:[],cases:[]};
  document.getElementById("gradeQuiz").addEventListener("click",gradeAll);
  document.getElementById("resetQuiz").addEventListener("click",resetQuiz);
  mcqSearch.addEventListener("input",filterMcq);mcqFilter.addEventListener("change",filterMcq);
- filterList("essaySearch","[data-essay-card]","essayEmpty");
+ function filterEssays(){
+  const input=document.getElementById("essaySearch"),lo=document.getElementById("essayLoFilter"),empty=document.getElementById("essayEmpty");
+  function apply(){const term=input.value.trim().toLowerCase(),selected=lo.value;let n=0;
+   document.querySelectorAll("[data-essay-card]").forEach(card=>{const ok=(!term||card.dataset.search.includes(term))&&(!selected||card.dataset.lo===selected);card.style.display=ok?"":"none";if(ok)n++;});
+   empty.style.display=n?"none":"block";
+  }
+  input.addEventListener("input",apply);lo.addEventListener("change",apply);
+ }
+ filterEssays();
  filterList("caseSearch","[data-case-card]","caseEmpty");
  document.getElementById("mcqEmpty").style.display="none";document.getElementById("essayEmpty").style.display="none";document.getElementById("caseEmpty").style.display="none";
 })();
