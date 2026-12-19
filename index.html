@@ -271,11 +271,16 @@ const practiceData = window.LATIHAN_CA || {mcq:[],essays:[],cases:[]};
   return ["Jawab inti pertanyaan pada kalimat pembuka; jangan langsung menulis teori yang tidak diminta.","Sebutkan prinsip, tanggung jawab, atau SA yang relevan.","Terapkan prinsip tersebut pada fakta atau konteks pertanyaan.","Uraikan tindakan auditor secara berurutan: memahami masalah, menilai risiko, memperoleh bukti, mengevaluasi hasil, dan berkomunikasi bila relevan.","Tutup dengan kesimpulan yang tegas dan konsekuensi terhadap perikatan atau laporan auditor."];
  }
  function essayModelText(e){
-  const intro=essayLoKey(e.lo)==="LO-1"?"Isu pada soal ini perlu dianalisis dari sudut tanggung jawab profesional, etika, dan standar yang berlaku. Auditor harus mempertahankan objektivitas serta mendasarkan tindakan pada fakta dan bukti.":essayLoKey(e.lo)==="LO-2"?"Dalam menilai perikatan, firma audit harus mempertimbangkan apakah penugasan dapat dilakukan sesuai standar, etika, dan sumber daya yang tersedia. Keputusan tidak boleh hanya didasarkan pada kepentingan komersial.":essayLoKey(e.lo)==="LO-3"?"Pengendalian mutu harus dirancang dan dijalankan agar setiap perikatan memenuhi standar profesional. Mutu merupakan tanggung jawab seluruh firma, dengan peran kepemimpinan dan rekan perikatan yang jelas.":essayLoKey(e.lo)==="LO-4"?"Perencanaan audit dimulai dengan memahami entitas dan lingkungannya, kemudian mengidentifikasi serta menilai risiko salah saji material. Hasil penilaian tersebut menjadi dasar pemilihan strategi dan prosedur audit.":"Untuk menyimpulkan dan melaporkan hasil audit, auditor harus mengevaluasi seluruh bukti yang relevan, mempertimbangkan salah saji secara individual dan agregat, serta menerapkan persyaratan pelaporan yang tepat.";
-  const labels=["Pertama","Kedua","Selanjutnya","Berikutnya","Selain itu","Pada tahap akhir"];
-  const body=e.p.map((p,j)=>'<p><b>'+labels[j%labels.length]+'.</b> '+esc(p)+'</p>').join("");
-  const standards=e.sa?'<p><b>Standar yang perlu dikaitkan:</b> '+esc(e.sa)+'. Sebutkan standar sesuai isu yang dibahas dan jelaskan penerapannya; jangan hanya menuliskan nomor SA.</p>':"";
-  return '<div class="model-intro">'+esc(intro)+'</div>'+body+standards+'<p><b>Kesimpulan:</b> '+esc(essayModelConclusion(e))+'</p>';
+  const lo=essayLoKey(e.lo);
+  const lead=lo==="LO-1"?"Dalam menjawab isu ini, auditor harus terlebih dahulu menetapkan prinsip profesional, etika, dan tanggung jawab yang berlaku.":lo==="LO-2"?"Dalam menjawab kasus perikatan ini, firma harus menilai kelayakan penugasan dari sisi integritas klien, independensi, kompetensi, sumber daya, dan persyaratan audit.":lo==="LO-3"?"Jawaban perlu menunjukkan bahwa mutu merupakan tanggung jawab firma yang harus dirancang, dilaksanakan, dipantau, dan diperbaiki secara berkelanjutan.":lo==="LO-4"?"Dalam menjawab soal perencanaan, auditor perlu menghubungkan pemahaman entitas dan penilaian risiko dengan strategi serta prosedur audit yang akan dilakukan.":"Dalam menjawab soal kesimpulan dan pelaporan, auditor harus menghubungkan bukti yang diperoleh, evaluasi salah saji, materialitas, dan persyaratan pelaporan yang relevan.";
+  const facts=e.p.map((p,i)=>{
+    const transitions=["Pertama, ","Selanjutnya, ","Selain itu, ","Dalam pelaksanaannya, ","Pada tahap evaluasi, ","Akhirnya, "];
+    let sentence=String(p||"").trim();
+    if(sentence) sentence=sentence.charAt(0).toLowerCase()+sentence.slice(1);
+    return transitions[i%transitions.length]+sentence;
+  }).join(" ");
+  const ending=essayModelConclusion(e);
+  return '<div class="model-prose"><p>'+esc(lead)+'</p><p>'+esc(facts)+'</p><p>'+esc(ending)+'</p></div><p><b>Standar yang perlu dikaitkan:</b> '+esc(e.sa)+'. Dalam jawaban tertulis, jelaskan penerapan standar pada fakta yang ditanyakan, bukan hanya mencantumkan nomor SA.</p>';
  }
  function renderEssays(){
   essayList.innerHTML=practiceData.essays.map((e,i)=>`<article class="essay-card" data-essay-card="${i}" data-lo="${essayLoKey(e.lo)}" data-search="${esc((e.lo+" "+e.t+" "+e.sa).toLowerCase())}">
