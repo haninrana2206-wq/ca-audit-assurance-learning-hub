@@ -3,6 +3,32 @@
 <meta name="description" content="Modul pembelajaran CA IAI Audit dan Asurans: pembahasan buku per subbab dan studi kasus Standar Audit.">
 <title>CA Audit & Assurance Learning Hub</title>
 <style>
+.panduan-toolbar{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(190px,1fr) auto auto auto;gap:8px;margin:14px 0}
+.panduan-sa-list{display:grid;gap:11px}
+.panduan-sa-card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panduan-sa-card[hidden]{display:none}
+.panduan-sa-card summary{list-style:none;display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:12px;padding:15px 17px;cursor:pointer}
+.panduan-sa-card summary::-webkit-details-marker{display:none}
+.panduan-sa-card summary:hover{background:#f8fbfd}
+.panduan-sa-no{font-size:13px;font-weight:900;color:var(--blue);white-space:nowrap}
+.panduan-sa-title{font-size:13px;font-weight:800;color:var(--navy);line-height:1.4}
+.panduan-sa-open{font-size:10px;color:var(--blue);font-weight:800;white-space:nowrap}
+.panduan-sa-card details[open] summary{border-bottom:1px solid var(--line);background:#f8fbfd}
+.panduan-sa-body{padding:4px 18px 18px}
+.panduan-sa-body section{padding:13px 0 3px;border-bottom:1px solid #edf1f4}
+.panduan-sa-body section:last-child{border-bottom:0}
+.panduan-sa-body h4{font-size:12px;color:var(--navy);margin:0 0 5px}
+.panduan-sa-body p{font-size:12px;line-height:1.8;color:#4d6174;margin:0;white-space:pre-line}
+.panduan-sa-signal{background:#f3f7fa;border-radius:9px;padding:12px 13px!important;margin-top:10px}
+.panduan-sa-application{background:#f8fafc;border-left:3px solid var(--gold);padding:12px 13px!important;margin-top:10px}
+.panduan-sa-application h4{color:#2b4e68}
+.panduan-note{font-size:11px;line-height:1.65;color:var(--muted);margin-top:12px}
+.panduan-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panduan-compare .panel{margin:0}
+@media(max-width:850px){.panduan-toolbar{grid-template-columns:1fr 1fr}.panduan-toolbar .search{grid-column:1/-1}}
+@media(max-width:520px){.panduan-toolbar{grid-template-columns:1fr}.panduan-toolbar .search{grid-column:auto}.panduan-sa-card summary{grid-template-columns:60px 1fr}.panduan-sa-open{grid-column:2}.panduan-compare{grid-template-columns:1fr}}
+@media print{aside,.topbar,.panduan-toolbar,.callout,footer{display:none!important}.layout{display:block}.content{padding:0}.page{display:none!important}#panduan.active{display:block!important}.panduan-sa-card details{break-inside:avoid}.panduan-sa-card details:not([open])>.panduan-sa-body{display:block!important}}
+
 .flashcard-wrap{max-width:760px;margin:18px auto}
 .flashcard-stage{perspective:1100px}
 .flashcard-face{background:linear-gradient(145deg,#fff,#f1f6fa);border:1px solid #cfdae4;border-radius:18px;min-height:330px;padding:28px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 34px #0f2d4510}
@@ -140,6 +166,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
 <button data-page="book"><span class="ico">▤</span>Pembahasan Buku</button>
 <button data-page="sa"><span class="ico">§</span>Standar Audit</button>
+<button data-page="panduan"><span class="ico">▤</span>Ringkasan & Aplikasi</button>
 <button data-page="flashcards"><span class="ico">▣</span>Hafalan SA</button>
 <button data-page="practice"><span class="ico">✎</span>Latihan Soal</button>
 </nav><div class="aside-note">Catatan belajar orisinal. Gunakan naskah resmi dan bahan kelompok sebagai bacaan utama.</div></aside>
@@ -164,6 +191,33 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <div class="grid2" style="margin-bottom:14px"><div class="panel"><h3>37 Standar Audit</h3><p>Mengikuti daftar Standar Audit 2025 yang dipublikasikan IAPI, termasuk SA 220, 230, 250, dan 265.</p></div><div class="panel"><h3>Belajar melalui contoh</h3><p>Buka setiap SA untuk membaca isi standarnya dan penjelasan penerapannya pada skenario kasus. Tidak ada kerangka jawaban kosong.</p></div></div>
 <div id="saList" class="sa-grid"></div><div id="saEmpty" class="empty">Tidak ada standar yang cocok dengan pencarian.</div>
 <div class="callout"><b>Catatan penggunaan standar:</b> Ringkasan dan contoh kasus di halaman ini ditulis ulang untuk tujuan belajar, bukan salinan lengkap naskah SA. Cocokkan ketentuan rinci, revisi, dan tanggal efektif dengan <a href="https://iapi.or.id/cpt-special-content/standar-audit-sa/" target="_blank" rel="noopener">daftar Standar Audit resmi IAPI</a>. Terutama perhatikan SA 315 dan SA 600 yang memiliki pembaruan versi. Setiap contoh merupakan ilustrasi orisinal, bukan soal atau kasus resmi.</div>
+</section>
+
+<section class="page" id="panduan">
+<div class="section-head"><div><h2>Ringkasan Isi dan Penerapan 37 Standar Audit</h2><p>Ringkasan belajar untuk memahami isi SA, mengenali pemicu kasus, dan melihat tindakan auditor.</p></div></div>
+<div class="grid2" style="margin-bottom:14px">
+ <div class="panel"><h3>Cara menggunakan materi</h3><p>Hafalkan inti standar, pahami pokok isinya, lalu lihat petunjuk kasus. Setelah itu baca contoh penerapan dan coba jelaskan kembali tanpa melihat catatan.</p></div>
+ <div class="panel"><h3><span id="panduanSATotal">37 SA</span> dalam empat kelompok</h3><p>Tanggung jawab dan etika · Perencanaan dan risiko · Bukti dan pelaksanaan audit · Kesimpulan dan pelaporan.</p></div>
+</div>
+<div class="panduan-toolbar">
+ <input id="panduanSASearch" class="search" type="search" placeholder="Cari nomor SA, kata kunci, atau situasi kasus…">
+ <select id="panduanSAFilter" class="search"><option value="">Semua kelompok SA</option></select>
+ <button class="practice-action secondary" id="panduanSABukaSemua">Buka semua</button>
+ <button class="practice-action secondary" id="panduanSATutupSemua">Tutup semua</button>
+ <button class="practice-action" id="panduanSACetak">Cetak</button>
+</div>
+<div id="panduanSAList" class="panduan-sa-list"></div>
+<div id="panduanSAEmpty" class="empty">Tidak ada SA yang cocok dengan pencarian.</div>
+<div class="section-head"><div><h2>Pembeda SA yang sering tertukar</h2><p>Fokus pada perbedaan fungsi, bukan hanya kemiripan judul.</p></div></div>
+<div class="panduan-compare">
+ <div class="panel"><h3>SA 315 vs SA 330</h3><p><b>SA 315:</b> mengenali dan menilai risiko. <b>SA 330:</b> merancang serta melaksanakan respons atas risiko yang telah dinilai.</p></div>
+ <div class="panel"><h3>SA 500 vs SA 505</h3><p><b>SA 500:</b> prinsip umum bukti audit. <b>SA 505:</b> prosedur spesifik untuk memperoleh konfirmasi eksternal di bawah kendali auditor.</p></div>
+ <div class="panel"><h3>SA 450 vs SA 705</h3><p><b>SA 450:</b> mengevaluasi salah saji yang ditemukan. <b>SA 705:</b> menentukan modifikasi opini bila ada salah saji material atau bukti tidak cukup.</p></div>
+ <div class="panel"><h3>SA 700 vs SA 705 vs SA 706</h3><p><b>SA 700:</b> membentuk opini dan menyusun laporan. <b>SA 705:</b> opini modifikasian. <b>SA 706:</b> paragraf penekanan atau hal lain bila kriteria terpenuhi.</p></div>
+ <div class="panel"><h3>SA 610 vs SA 620</h3><p><b>SA 610:</b> mempertimbangkan pekerjaan fungsi audit internal. <b>SA 620:</b> menggunakan pekerjaan pakar dengan keahlian di luar audit atau akuntansi.</p></div>
+ <div class="panel"><h3>SA 800 vs SA 805 vs SA 810</h3><p><b>SA 800:</b> laporan keuangan dengan kerangka bertujuan khusus. <b>SA 805:</b> audit satu laporan atau unsur/akun/pos. <b>SA 810:</b> pelaporan ikhtisar dari laporan keuangan auditan.</p></div>
+</div>
+<div class="callout"><b>Catatan penting:</b> Ini ringkasan belajar yang ditulis ulang, bukan pengganti naskah lengkap. Periksa paragraf, definisi, tanggal efektif, dan perubahan versi pada naskah resmi IAPI yang berlaku untuk periode audit/ujianmu.</div>
 </section>
 
 <section class="page" id="flashcards">
@@ -232,6 +286,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <footer>CA Audit & Assurance Learning Hub · Catatan pembelajaran orisinal · Periksa standar dan ketentuan yang berlaku.</footer>
 </div></main></div>
 <script src="./standar-detail.js"></script>
+<script src="./panduan-sa.js"></script>
 <script src="./kartu-sa.js"></script>
 <script src="./latihan.js"></script>
 <script src="./latihan-tambahan.js"></script>
@@ -240,7 +295,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <script src="./studi-kasus-tambahan.js"></script>
 <dialog id="detail"><div class="modal-head"><span id="mCode" class="code"></span><button class="modal-close" id="mClose">Tutup ✕</button><h2 id="mTitle"></h2></div><div class="modal-body" id="mBody"></div><div class="modal-foot"><small>Gunakan naskah sumber dan standar yang berlaku untuk pendalaman.</small><button id="mDone">Selesai</button></div></dialog>
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',panduan:'Ringkasan & Aplikasi',flashcards:'Hafalan SA',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function openChapter(id){showPage('book');const el=document.getElementById('chapter-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 const dlg=document.getElementById('detail'),mCode=document.getElementById('mCode'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody');
