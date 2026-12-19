@@ -23,10 +23,10 @@
 .panduan-sa-application{background:#f8fafc;border-left:3px solid var(--gold);padding:12px 13px!important;margin-top:10px}
 .panduan-sa-application h4{color:#2b4e68}
 .panduan-note{font-size:11px;line-height:1.65;color:var(--muted);margin-top:12px}
-.panduan-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.standar-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .panduan-compare .panel{margin:0}
 @media(max-width:850px){.panduan-toolbar{grid-template-columns:1fr 1fr}.panduan-toolbar .search{grid-column:1/-1}}
-@media(max-width:520px){.panduan-toolbar{grid-template-columns:1fr}.panduan-toolbar .search{grid-column:auto}.panduan-sa-card summary{grid-template-columns:60px 1fr}.panduan-sa-open{grid-column:2}.panduan-compare{grid-template-columns:1fr}}
+@media(max-width:520px){.panduan-toolbar{grid-template-columns:1fr}.panduan-toolbar .search{grid-column:auto}.panduan-sa-card summary{grid-template-columns:60px 1fr}.panduan-sa-open{grid-column:2}.standar-compare{grid-template-columns:1fr}}
 @media print{aside,.topbar,.panduan-toolbar,.callout,footer{display:none!important}.layout{display:block}.content{padding:0}.page{display:none!important}#panduan.active{display:block!important}.panduan-sa-card details{break-inside:avoid}.panduan-sa-card details:not([open])>.panduan-sa-body{display:block!important}}
 
 .flashcard-wrap{max-width:760px;margin:18px auto}
@@ -159,14 +159,13 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 #detail .modal-body h3{font-size:13px;letter-spacing:.01em}
 #detail .modal-body p{font-size:13px;line-height:1.75;color:#42576a}
 
-</style></head><body>
+\n.session-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}\n.session-tab{border:1px solid var(--line);background:#fff;color:#40586c;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:800;cursor:pointer;min-width:112px;text-align:left}\n.session-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}\n.session-tab small{display:block;margin-top:3px;font-size:10px;font-weight:600;opacity:.75}\n.session-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;flex-wrap:wrap}\n.session-actions .practice-footnote{flex:1;min-width:230px}\n.practice-action:disabled{opacity:.45;cursor:not-allowed}\n.standar-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.case-model-prose{display:grid;gap:8px}\n.case-answer-section{padding:9px 0;border-bottom:1px solid #e5ebf0}\n.case-answer-section h4{margin:0 0 5px;color:var(--navy);font-size:12px}\n.case-answer-section p{margin:0;font-size:12px;line-height:1.7;color:#4d6174}\n.case-conclusion{margin-top:12px;padding:12px 14px;background:#edf4f8;border-radius:9px;font-size:12px;line-height:1.7;color:#38546a}\n@media(max-width:520px){.session-actions{align-items:stretch}.session-actions>div{display:grid;grid-template-columns:1fr}.session-actions button{width:100%;margin:3px 0}.session-tab{flex:1 1 30%;min-width:0}.standar-compare{grid-template-columns:1fr}}\n</style></head><body>
 <div class="layout">
 <aside><div class="brand"><div class="logo">CA</div><div><b>CA AUDIT & ASSURANCE</b><small>LEARNING HUB · PEMBELAJARAN</small></div></div>
 <div class="navlabel">Menu belajar</div><nav id="nav">
 <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
 <button data-page="book"><span class="ico">▤</span>Pembahasan Buku</button>
 <button data-page="sa"><span class="ico">§</span>Standar Audit</button>
-<button data-page="panduan"><span class="ico">▤</span>Ringkasan & Aplikasi</button>
 <button data-page="flashcards"><span class="ico">▣</span>Hafalan SA</button>
 <button data-page="practice"><span class="ico">✎</span>Latihan Soal</button>
 </nav><div class="aside-note">Catatan belajar orisinal. Gunakan naskah resmi dan bahan kelompok sebagai bacaan utama.</div></aside>
@@ -191,34 +190,16 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <div class="section-head"><div><h2>Penjelasan Lengkap Standar Audit</h2><p>37 SA: apa yang diatur, isi pokok, contoh kasus, dan penerapan langsung pada kasus.</p></div><input id="saSearch" class="search" type="search" placeholder="Cari nomor SA, topik, atau situasi kasus…"></div>
 <div class="grid2" style="margin-bottom:14px"><div class="panel"><h3>37 Standar Audit</h3><p>Mengikuti daftar Standar Audit 2025 yang dipublikasikan IAPI, termasuk SA 220, 230, 250, dan 265.</p></div><div class="panel"><h3>Belajar melalui contoh</h3><p>Buka setiap SA untuk membaca isi standarnya dan penjelasan penerapannya pada skenario kasus. Tidak ada kerangka jawaban kosong.</p></div></div>
 <div id="saList" class="sa-grid"></div><div id="saEmpty" class="empty">Tidak ada standar yang cocok dengan pencarian.</div>
+<div class="section-head"><div><h2>Pembeda SA yang sering tertukar</h2><p>Bandingkan fungsi standar agar tidak tertukar ketika membaca soal dan menganalisis kasus.</p></div></div>
+<div class="standar-compare">
+ <div class="panel"><h3>SA 315 vs SA 330</h3><p><b>SA 315:</b> mengidentifikasi dan menilai risiko salah saji material. <b>SA 330:</b> merancang dan melaksanakan respons atas risiko yang telah dinilai.</p></div>
+ <div class="panel"><h3>SA 500 vs SA 505</h3><p><b>SA 500:</b> prinsip umum bukti audit. <b>SA 505:</b> prosedur konfirmasi eksternal yang permintaan dan penerimaannya dikendalikan auditor.</p></div>
+ <div class="panel"><h3>SA 450 vs SA 705</h3><p><b>SA 450:</b> mengakumulasi dan mengevaluasi salah saji yang ditemukan. <b>SA 705:</b> menentukan opini modifikasian ketika terdapat salah saji material atau bukti tidak cukup dan tepat.</p></div>
+ <div class="panel"><h3>SA 700 vs SA 705 vs SA 706</h3><p><b>SA 700:</b> membentuk opini dan menyusun laporan. <b>SA 705:</b> opini modifikasian. <b>SA 706:</b> paragraf penekanan suatu hal atau hal lain jika kriterianya terpenuhi.</p></div>
+ <div class="panel"><h3>SA 610 vs SA 620</h3><p><b>SA 610:</b> mempertimbangkan pekerjaan fungsi audit internal. <b>SA 620:</b> menggunakan pekerjaan pakar auditor yang memiliki keahlian di luar audit atau akuntansi.</p></div>
+ <div class="panel"><h3>SA 800 vs SA 805 vs SA 810</h3><p><b>SA 800:</b> laporan keuangan dengan kerangka bertujuan khusus. <b>SA 805:</b> audit satu laporan atau unsur, akun, atau pos tertentu. <b>SA 810:</b> pelaporan atas ikhtisar laporan keuangan auditan.</p></div>
+</div>
 <div class="callout"><b>Catatan penggunaan standar:</b> Ringkasan dan contoh kasus di halaman ini ditulis ulang untuk tujuan belajar, bukan salinan lengkap naskah SA. Cocokkan ketentuan rinci, revisi, dan tanggal efektif dengan <a href="https://iapi.or.id/cpt-special-content/standar-audit-sa/" target="_blank" rel="noopener">daftar Standar Audit resmi IAPI</a>. Terutama perhatikan SA 315 dan SA 600 yang memiliki pembaruan versi. Setiap contoh merupakan ilustrasi orisinal, bukan soal atau kasus resmi.</div>
-</section>
-
-<section class="page" id="panduan">
-<div class="section-head"><div><h2>Ringkasan Isi dan Penerapan 37 Standar Audit</h2><p>Ringkasan belajar untuk memahami isi SA, mengenali pemicu kasus, dan melihat tindakan auditor.</p></div></div>
-<div class="grid2" style="margin-bottom:14px">
- <div class="panel"><h3>Cara menggunakan materi</h3><p>Hafalkan inti standar, pahami pokok isinya, lalu lihat petunjuk kasus. Setelah itu baca contoh penerapan dan coba jelaskan kembali tanpa melihat catatan.</p></div>
- <div class="panel"><h3><span id="panduanSATotal">37 SA</span> dalam empat kelompok</h3><p>Tanggung jawab dan etika · Perencanaan dan risiko · Bukti dan pelaksanaan audit · Kesimpulan dan pelaporan.</p></div>
-</div>
-<div class="panduan-toolbar">
- <input id="panduanSASearch" class="search" type="search" placeholder="Cari nomor SA, kata kunci, atau situasi kasus…">
- <select id="panduanSAFilter" class="search"><option value="">Semua kelompok SA</option></select>
- <button class="practice-action secondary" id="panduanSABukaSemua">Buka semua</button>
- <button class="practice-action secondary" id="panduanSATutupSemua">Tutup semua</button>
- <button class="practice-action" id="panduanSACetak">Cetak</button>
-</div>
-<div id="panduanSAList" class="panduan-sa-list"></div>
-<div id="panduanSAEmpty" class="empty">Tidak ada SA yang cocok dengan pencarian.</div>
-<div class="section-head"><div><h2>Pembeda SA yang sering tertukar</h2><p>Fokus pada perbedaan fungsi, bukan hanya kemiripan judul.</p></div></div>
-<div class="panduan-compare">
- <div class="panel"><h3>SA 315 vs SA 330</h3><p><b>SA 315:</b> mengenali dan menilai risiko. <b>SA 330:</b> merancang serta melaksanakan respons atas risiko yang telah dinilai.</p></div>
- <div class="panel"><h3>SA 500 vs SA 505</h3><p><b>SA 500:</b> prinsip umum bukti audit. <b>SA 505:</b> prosedur spesifik untuk memperoleh konfirmasi eksternal di bawah kendali auditor.</p></div>
- <div class="panel"><h3>SA 450 vs SA 705</h3><p><b>SA 450:</b> mengevaluasi salah saji yang ditemukan. <b>SA 705:</b> menentukan modifikasi opini bila ada salah saji material atau bukti tidak cukup.</p></div>
- <div class="panel"><h3>SA 700 vs SA 705 vs SA 706</h3><p><b>SA 700:</b> membentuk opini dan menyusun laporan. <b>SA 705:</b> opini modifikasian. <b>SA 706:</b> paragraf penekanan atau hal lain bila kriteria terpenuhi.</p></div>
- <div class="panel"><h3>SA 610 vs SA 620</h3><p><b>SA 610:</b> mempertimbangkan pekerjaan fungsi audit internal. <b>SA 620:</b> menggunakan pekerjaan pakar dengan keahlian di luar audit atau akuntansi.</p></div>
- <div class="panel"><h3>SA 800 vs SA 805 vs SA 810</h3><p><b>SA 800:</b> laporan keuangan dengan kerangka bertujuan khusus. <b>SA 805:</b> audit satu laporan atau unsur/akun/pos. <b>SA 810:</b> pelaporan ikhtisar dari laporan keuangan auditan.</p></div>
-</div>
-<div class="callout"><b>Catatan penting:</b> Ini ringkasan belajar yang ditulis ulang, bukan pengganti naskah lengkap. Periksa paragraf, definisi, tanggal efektif, dan perubahan versi pada naskah resmi IAPI yang berlaku untuk periode audit/ujianmu.</div>
 </section>
 
 <section class="page" id="flashcards">
@@ -243,46 +224,53 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 </section>
 
 <section class="page" id="practice">
-<div class="hero" style="margin-bottom:18px"><div class="eyebrow">Persiapan Ujian CA · Tingkat Profesional</div><h1>Bank Latihan Audit & Asurans</h1><p>Latihan pilihan ganda dengan pembahasan jawaban, esai dengan kerangka jawaban, dan studi kasus terpadu. Soal disusun orisinal berdasarkan cakupan silabus dan Standar Audit yang relevan.</p>
-<div class="actions"><span class="pill" id="countMcq">146 Pilihan Ganda</span><span class="pill" id="countEssay">52 Esai</span><span class="pill" id="countCase">25 Studi Kasus</span></div></div>
+<div class="hero" style="margin-bottom:18px"><div class="eyebrow">Persiapan Ujian CA · Tingkat Profesional</div><h1>Bank Latihan Audit & Asurans</h1><p>Kerjakan per sesi dengan jumlah soal tetap. Kunci pilihan ganda baru terbuka setelah seluruh soal dalam sesi dijawab; jawaban model esai dan kasus terbuka setelah kamu menulis jawaban terlebih dahulu.</p>
+<div class="actions"><span class="pill" id="countMcq">90 Pilihan Ganda · 3 sesi</span><span class="pill" id="countEssay">30 Esai · 3 sesi</span><span class="pill" id="countCase">25 Kasus · 5 sesi</span></div></div>
 <div class="grid2" style="margin-bottom:16px">
-<div class="panel"><h3>Format persiapan</h3><p>IAI menyebut ujian CA menggunakan kombinasi pilihan ganda, esai, dan studi kasus dengan durasi tiga jam. Bank soal ini adalah bahan latihan mandiri, bukan simulasi resmi atau prediksi bobot ujian.</p></div>
-<div class="panel"><h3>Cara menggunakan</h3><p>Kerjakan pilihan ganda sebelum membuka pembahasan. Untuk esai dan kasus, tulis jawaban sendiri terlebih dahulu, lalu bandingkan dengan poin jawaban yang diharapkan.</p></div>
+ <div class="panel"><h3>Pilihan ganda</h3><p>Setiap sesi berisi 30 soal. Semua soal wajib dijawab dahulu. Setelah dikumpulkan, skor, kunci jawaban, dan pembahasan seluruh soal akan muncul bersama.</p></div>
+ <div class="panel"><h3>Esai dan studi kasus</h3><p>Esai terdiri dari 3 sesi × 10 soal. Studi kasus terdiri dari 5 sesi × 5 kasus. Tulis jawaban sendiri sebelum membuka jawaban model dan analisis lengkap.</p></div>
 </div>
 <div class="practice-tabs" role="tablist" aria-label="Jenis latihan">
-<button class="practice-tab active" data-practice-tab="mcq">Pilihan Ganda <span>46</span></button>
-<button class="practice-tab" data-practice-tab="essay">Esai <span>15</span></button>
-<button class="practice-tab" data-practice-tab="case">Studi Kasus <span>10</span></button>
+ <button class="practice-tab active" data-practice-tab="mcq">Pilihan Ganda <span>3 × 30</span></button>
+ <button class="practice-tab" data-practice-tab="essay">Esai <span>3 × 10</span></button>
+ <button class="practice-tab" data-practice-tab="case">Studi Kasus <span>5 × 5</span></button>
 </div>
+
 <div id="practiceMcq" class="practice-panel active">
-<div class="section-head"><div><h2>Latihan Pilihan Ganda</h2><p>Pilih satu jawaban terbaik pada setiap soal, lalu periksa penjelasannya.</p></div></div>
-<div class="practice-toolbar">
-<input id="mcqSearch" class="search" type="search" placeholder="Cari soal, topik, atau nomor SA…" aria-label="Cari pilihan ganda">
-<select id="mcqFilter" class="search" aria-label="Filter standar"><option value="">Semua standar / topik</option></select>
-<button id="gradeQuiz" class="practice-action">Hitung Nilai</button><button id="resetQuiz" class="practice-action secondary">Reset</button>
+ <div class="section-head"><div><h2>Latihan Pilihan Ganda</h2><p>Pilih satu jawaban terbaik pada setiap soal. Jawaban yang benar belum akan ditampilkan sebelum seluruh 30 soal selesai dijawab.</p></div></div>
+ <div id="mcqSessionTabs" class="session-tabs" role="group" aria-label="Pilih sesi pilihan ganda"></div>
+ <div id="mcqProgress" class="quiz-result">Terjawab: 0/30 soal</div>
+ <div id="quizResult" class="quiz-result" aria-live="polite" hidden></div>
+ <div id="mcqList" class="question-list"></div>
+ <div class="session-actions"><span class="practice-footnote">Kumpulkan hanya setelah semua soal terisi. Setelah dikumpulkan, kunci dan pembahasan seluruh soal sesi akan terbuka.</span><div><button id="mcqReset" class="practice-action secondary" type="button">Reset sesi</button> <button id="mcqFinish" class="practice-action" type="button" disabled>Kumpulkan sesi & tampilkan kunci</button></div></div>
 </div>
-<div id="quizResult" class="quiz-result" aria-live="polite">Belum ada penilaian. Jawab soal yang kamu pilih, lalu tekan Hitung Nilai.</div>
-<div id="mcqList" class="question-list"></div>
-<div id="mcqEmpty" class="empty">Tidak ada soal yang cocok dengan pencarian atau filter.</div>
-</div>
+
 <div id="practiceEssay" class="practice-panel">
-<div class="section-head"><div><h2>Latihan Esai berdasarkan LO</h2><p>Tulis jawabanmu terlebih dahulu. Contoh jawaban lengkap dan cara menjawab baru terbuka setelah kamu mencoba.</p></div><div class="essay-filters"><select id="essayLoFilter" class="search" aria-label="Filter tujuan pembelajaran"><option value="">Semua LO</option><option value="LO-1">LO-1 · Regulasi, profesional dan etika</option><option value="LO-2">LO-2 · Penerimaan dan pengelolaan perikatan</option><option value="LO-3">LO-3 · Pengendalian mutu</option><option value="LO-4">LO-4 · Perencanaan perikatan</option><option value="LO-5">LO-5 · Kesimpulan dan pelaporan</option></select><input id="essaySearch" class="search" type="search" placeholder="Cari topik esai atau SA…"></div></div><div class="callout"><b>Petunjuk:</b> Jawablah dengan bahasamu sendiri pada kotak yang tersedia. Setelah selesai menulis minimal 40 karakter, tekan <b>Lihat contoh jawaban</b>. Sistem ini tidak memberi nilai otomatis pada isi esaimu; gunakan contoh dan poin evaluasi untuk menilai kelengkapan jawaban.</div>
-<div id="essayList" class="essay-list"></div><div id="essayEmpty" class="empty">Tidak ada soal esai yang cocok.</div>
+ <div class="section-head"><div><h2>Latihan Esai</h2><p>Tiga sesi dengan masing-masing 10 soal. Setiap pembahasan terbuka setelah kamu menuliskan jawaban untuk soal tersebut.</p></div></div>
+ <div id="essaySessionTabs" class="session-tabs" role="group" aria-label="Pilih sesi esai"></div>
+ <div id="essayProgress" class="quiz-result">Jawaban ditulis: 0/10 · pembahasan dibuka: 0/10</div>
+ <div class="callout"><b>Petunjuk:</b> Tuliskan jawaban dengan kalimat sendiri, jelaskan prinsip atau SA yang relevan, penerapan pada soal, analisis, dan kesimpulan. Setelah minimal 40 karakter, tombol jawaban model akan aktif. Sistem tidak memberi nilai otomatis pada isi esai.</div>
+ <div id="essayList" class="essay-list"></div>
 </div>
+
 <div id="practiceCase" class="practice-panel">
-<div class="section-head"><div><h2>Studi Kasus Terpadu</h2><p>Baca skenario, tulis analisis sendiri, lalu buka jawaban model lengkap dan langkah penyelesaiannya.</p></div><div class="essay-filters"><select id="caseLoFilter" class="search" aria-label="Filter LO studi kasus"><option value="">Semua LO</option><option value="LO-1">LO-1 · Etika dan profesional</option><option value="LO-2">LO-2 · Penerimaan perikatan</option><option value="LO-3">LO-3 · Pengendalian mutu</option><option value="LO-4">LO-4 · Perencanaan dan risiko</option><option value="LO-5">LO-5 · Bukti dan pelaporan</option></select><input id="caseSearch" class="search" type="search" placeholder="Cari studi kasus atau SA…"></div></div><div class="callout"><b>Petunjuk pengerjaan:</b> Tulis jawaban analisis minimal 80 karakter. Jangan hanya menulis nomor SA. Jelaskan fakta yang menjadi risiko, asersi terdampak, prosedur dan bukti yang dibutuhkan, evaluasi hasil, serta kesimpulan auditor. Setelah itu tekan <b>Buka jawaban model</b>.</div>
-<div id="caseList" class="case-list"></div><div id="caseEmpty" class="empty">Tidak ada studi kasus yang cocok.</div>
+ <div class="section-head"><div><h2>Studi Kasus Terpadu</h2><p>Lima sesi, masing-masing berisi lima kasus. Setiap kasus memiliki skenario, tugas analisis, dan jawaban model terstruktur.</p></div></div>
+ <div id="caseSessionTabs" class="session-tabs" role="group" aria-label="Pilih sesi studi kasus"></div>
+ <div id="caseProgress" class="quiz-result">Analisis ditulis: 0/5 · jawaban model dibuka: 0/5</div>
+ <div class="callout"><b>Petunjuk pengerjaan:</b> Tulis analisis minimal 80 karakter. Hubungkan fakta dan risiko, asersi terdampak, SA terkait, prosedur dan bukti, evaluasi hasil, serta kesimpulan. Jawaban model baru terbuka setelah kamu menulis jawaban terlebih dahulu.</div>
+ <div id="caseList" class="case-list"></div>
 </div>
+
 <div class="callout">
-<b>Rujukan resmi untuk pendalaman:</b>
-<ul style="margin:7px 0 0;padding-left:18px">
-<li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/Silabus%20Ujian%20CA" target="_blank" rel="noopener">Silabus Ujian CA – IAI</a></li>
-<li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/Tingkat%20Profesional" target="_blank" rel="noopener">Tingkat Profesional dan contoh soal – IAI</a></li>
-<li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/FAQ%20-%20Pelaksanaan%20Ujian" target="_blank" rel="noopener">FAQ pelaksanaan Ujian CA – IAI</a></li>
-<li><a href="https://iapi.or.id/cpt-special-content/standar-audit-sa/" target="_blank" rel="noopener">Daftar Standar Audit 2025 – IAPI</a></li>
-</ul>
+ <b>Rujukan resmi untuk pendalaman:</b>
+ <ul style="margin:7px 0 0;padding-left:18px">
+  <li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/Silabus%20Ujian%20CA" target="_blank" rel="noopener">Silabus Ujian CA – IAI</a></li>
+  <li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/Tingkat%20Profesional" target="_blank" rel="noopener">Tingkat Profesional dan contoh soal – IAI</a></li>
+  <li><a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/FAQ%20-%20Pelaksanaan%20Ujian" target="_blank" rel="noopener">FAQ pelaksanaan Ujian CA – IAI</a></li>
+  <li><a href="https://iapi.or.id/cpt-special-content/standar-audit-sa/" target="_blank" rel="noopener">Daftar Standar Audit 2025 – IAPI</a></li>
+ </ul>
 </div>
-<div class="callout"><b>Catatan:</b> Semua soal, opsi jawaban, ilustrasi, dan pembahasan di halaman ini adalah materi latihan orisinal. Ini bukan soal resmi/bocoran IAI. Selalu cocokkan dengan silabus untuk periode ujian dan versi Standar Audit yang berlaku. Cakupan tambahan standar dapat melampaui topik yang dicantumkan pada daftar isi buku.</div>
+<div class="callout"><b>Catatan:</b> Semua soal, opsi jawaban, ilustrasi, dan pembahasan pada halaman ini adalah materi latihan orisinal, bukan soal resmi atau bocoran IAI. Cocokkan dengan silabus periode ujian dan versi Standar Audit yang berlaku.</div>
 </section>
 <footer>CA Audit & Assurance Learning Hub · Catatan pembelajaran orisinal · Periksa standar dan ketentuan yang berlaku.</footer>
 </div></main></div>
@@ -291,16 +279,17 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <script src="./buku-detail-iii.js"></script>
 <script src="./buku-detail-iv.js"></script>
 <script src="./standar-detail.js"></script>
-<script src="./panduan-sa.js"></script>
 <script src="./kartu-sa.js"></script>
 <script src="./latihan.js"></script>
 <script src="./latihan-tambahan.js"></script>
 <script src="./latihan-tambahan-b.js"></script>
 <script src="./esai-tambahan.js"></script>
 <script src="./studi-kasus-tambahan.js"></script>
+<script src="./latihan-sesi.js"></script>
+<script src="./practice-engine.js"></script>
 <dialog id="detail"><div class="modal-head"><span id="mCode" class="code"></span><button class="modal-close" id="mClose">Tutup ✕</button><h2 id="mTitle"></h2></div><div class="modal-body" id="mBody"></div><div class="modal-foot"><small>Gunakan naskah sumber dan standar yang berlaku untuk pendalaman.</small><button id="mDone">Selesai</button></div></dialog>
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',panduan:'Ringkasan & Aplikasi',flashcards:'Hafalan SA',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function openChapter(id){showPage('book');const el=document.getElementById('chapter-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 const dlg=document.getElementById('detail'),mCode=document.getElementById('mCode'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody');
@@ -334,6 +323,7 @@ function renderStandarAudit(){
    ["Isi pokok standar",item.contents],
    ["Situasi studi kasus yang berkaitan",item.caseTitle],
    ["Penjelasan penerapan langsung",item.application],
+   ["Petunjuk mengenali standar ini dalam soal",item.signal],
    ["Keterkaitan dengan standar lain",item.related]
   ]);
  }));
