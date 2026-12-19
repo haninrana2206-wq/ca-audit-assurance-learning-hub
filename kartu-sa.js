@@ -39,7 +39,7 @@ window.KARTU_SA = [
 ];
 
 (function initKartuSA(){
- const root=document.getElementById("flashcardRoot");
+ const root=document.getElementById("flashcards");
  if(!root||!Array.isArray(window.KARTU_SA))return;
  const cards=window.KARTU_SA.slice();
  let order=cards.map((_,i)=>i),pos=0,showBack=false;
