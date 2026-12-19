@@ -108,7 +108,7 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 
 <section class="page" id="practice">
 <div class="hero" style="margin-bottom:18px"><div class="eyebrow">Persiapan Ujian CA · Tingkat Profesional</div><h1>Bank Latihan Audit & Asurans</h1><p>Latihan pilihan ganda dengan pembahasan jawaban, esai dengan kerangka jawaban, dan studi kasus terpadu. Soal disusun orisinal berdasarkan cakupan silabus dan Standar Audit yang relevan.</p>
-<div class="actions"><span class="pill">46 Pilihan Ganda</span><span class="pill">15 Esai</span><span class="pill">10 Studi Kasus</span></div></div>
+<div class="actions"><span class="pill" id="countMcq">146 Pilihan Ganda</span><span class="pill" id="countEssay">52 Esai</span><span class="pill" id="countCase">25 Studi Kasus</span></div></div>
 <div class="grid2" style="margin-bottom:16px">
 <div class="panel"><h3>Format persiapan</h3><p>IAI menyebut ujian CA menggunakan kombinasi pilihan ganda, esai, dan studi kasus dengan durasi tiga jam. Bank soal ini adalah bahan latihan mandiri, bukan simulasi resmi atau prediksi bobot ujian.</p></div>
 <div class="panel"><h3>Cara menggunakan</h3><p>Kerjakan pilihan ganda sebelum membuka pembahasan. Untuk esai dan kasus, tulis jawaban sendiri terlebih dahulu, lalu bandingkan dengan poin jawaban yang diharapkan.</p></div>
@@ -151,6 +151,10 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <footer>CA Audit & Assurance Learning Hub · Catatan pembelajaran orisinal · Periksa standar dan ketentuan yang berlaku.</footer>
 </div></main></div>
 <script src="./latihan.js"></script>
+<script src="./latihan-tambahan.js"></script>
+<script src="./latihan-tambahan-b.js"></script>
+<script src="./esai-tambahan.js"></script>
+<script src="./studi-kasus-tambahan.js"></script>
 <dialog id="detail"><div class="modal-head"><span id="mCode" class="code"></span><button class="modal-close" id="mClose">Tutup ✕</button><h2 id="mTitle"></h2></div><div class="modal-body" id="mBody"></div><div class="modal-foot"><small>Gunakan naskah sumber dan standar yang berlaku untuk pendalaman.</small><button id="mDone">Selesai</button></div></dialog>
 <script>
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',practice:'Latihan Soal'})[id];window.scrollTo(0,0)}
