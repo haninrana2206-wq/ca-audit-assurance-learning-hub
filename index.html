@@ -203,10 +203,13 @@ function openChapter(id){showPage('book');const el=document.getElementById('chap
 const dlg=document.getElementById('detail'),mCode=document.getElementById('mCode'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody');
 function openModal(code,title,sections){mCode.textContent=code;mTitle.textContent=title;mBody.innerHTML=sections.map(s=>'<h3>'+s[0]+'</h3><p>'+s[1]+'</p>').join('');dlg.showModal()}
 document.querySelectorAll('.subcard').forEach(b=>b.addEventListener('click',()=>openModal('BAB '+b.dataset.chapter+' · SUBBAB '+b.dataset.code,b.dataset.title,[['Pembahasan',b.dataset.summary],['Arah belajar','Identifikasi konsep utama, pihak yang bertanggung jawab, risiko yang muncul, dan bukti atau prosedur yang relevan dengan subbab ini. Kaitkan jawaban dengan standar yang dibahas pada bab terkait.'],['Cek pemahaman','Jelaskan kembali pokok bahasan dengan kata-katamu sendiri. Berikan contoh penerapan pada entitas dan sebutkan bukti atau dokumen yang perlu diperiksa.']])));
+function escapeStandarHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function renderStandarAudit(){
  const list=document.getElementById("saList");
  const records=window.STANDAR_AUDIT_DETAIL||[];
- list.innerHTML=records.map(item=>`<button class="sa-card searchable-sa" data-search="${esc((item.code+" "+item.title+" "+item.what+" "+item.contents+" "+item.caseTitle+" "+item.application).toLowerCase())}" data-no="${esc(item.code)}" data-title="${esc(item.title)}"><h3>SA ${esc(item.code)}</h3><p>${esc(item.title)}</p><small>ISI STANDAR & CONTOH PENERAPAN ↗</small></button>`).join("");
+ list.innerHTML=records.map(item=>`<button class="sa-card searchable-sa" data-search="${escapeStandarHtml((item.code+" "+item.title+" "+item.what+" "+item.contents+" "+item.caseTitle+" "+item.application).toLowerCase())}" data-no="${escapeStandarHtml(item.code)}" data-title="${escapeStandarHtml(item.title)}"><h3>SA ${escapeStandarHtml(item.code)}</h3><p>${escapeStandarHtml(item.title)}</p><small>ISI STANDAR & CONTOH PENERAPAN ↗</small></button>`).join("");
  list.querySelectorAll(".sa-card").forEach(button=>button.addEventListener("click",()=>{
   const item=records.find(x=>x.code===button.dataset.no);
   if(!item)return;
