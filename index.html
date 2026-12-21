@@ -160,6 +160,17 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 #isuEssayPanel,#isuCasePanel{display:none}
 #isuEssayPanel.active,#isuCasePanel.active{display:block}
 @media(max-width:650px){.isu-model{padding:12px}.isu-question .essay-response{min-height:150px}}
+
+.focus-psak-table{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
+.focus-psak-table th,.focus-psak-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.focus-psak-table th{color:var(--navy);background:#f2f6f9}
+.focus-question .essay-response{min-height:145px}
+#focusEssayPanel,#focusCasePanel{display:none}
+#focusEssayPanel.active,#focusCasePanel.active{display:block}
+#focusMcqPanel{display:none}
+#focusMcqPanel.active{display:block}
+.focus-question .isu-prompt{font-size:13px;line-height:1.75;color:#43596d;margin:9px 0}
+.focus-question .case-scenario p{line-height:1.7}
 </style></head><body>
 <div class="layout">
 <aside><div class="brand"><div class="logo">CA</div><div><b>CA AUDIT & ASSURANCE</b><small>LEARNING HUB · PEMBELAJARAN</small></div></div>
@@ -169,12 +180,13 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <button data-page="sa"><span class="ico">§</span>Standar Audit</button>
 <button data-page="flashcards"><span class="ico">▣</span>Hafalan SA</button>
 <button data-page="practice"><span class="ico">✎</span>Latihan Soal</button>
+<button data-page="fokus-ujian"><span class="ico">◎</span>Fokus Materi Ujian</button>
 <button data-page="isu-terkini"><span class="ico">✦</span>Isu Terkini 2027</button>
 </nav><div class="aside-note">Catatan belajar orisinal. Gunakan naskah resmi dan bahan kelompok sebagai bacaan utama.</div></aside>
 <main><div class="topbar"><div class="crumb">Learning Hub / <b id="crumb">Dashboard</b></div><div class="user">Persiapan Ujian CA IAI · Audit & Asurans</div></div>
 <div class="content">
 <section class="page active" id="home">
-<div class="hero"><div class="eyebrow">Chartered Accountant · IAI</div><h1>Pembahasan per subbab, studi kasus, dan latihan analisis.</h1><p>Materi belajar Audit & Asurans yang mengikuti daftar isi Bab I–IV dan menghubungkan Standar Audit dengan kasus penerapan. Pilih topik untuk membuka uraian dan pembahasannya.</p><div class="actions"><button class="btn btn-main" onclick="showPage('book')">Buka pembahasan buku →</button><button class="btn btn-line" onclick="showPage('sa')">Pelajari studi kasus SA</button><button class="btn btn-line" onclick="showPage('isu-terkini')">Isu Terkini 2027</button></div></div>
+<div class="hero"><div class="eyebrow">Chartered Accountant · IAI</div><h1>Pembahasan per subbab, studi kasus, dan latihan analisis.</h1><p>Materi belajar Audit & Asurans yang mengikuti daftar isi Bab I–IV dan menghubungkan Standar Audit dengan kasus penerapan. Pilih topik untuk membuka uraian dan pembahasannya.</p><div class="actions"><button class="btn btn-main" onclick="showPage('book')">Buka pembahasan buku →</button><button class="btn btn-line" onclick="showPage('sa')">Pelajari studi kasus SA</button><button class="btn btn-line" onclick="showPage('isu-terkini')">Isu Terkini 2027</button><button class="btn btn-line" onclick="showPage('fokus-ujian')">Fokus Materi Ujian</button></div></div>
 <div class="stats"><div class="stat"><strong>4 Bab</strong><span>Modul buku sesuai daftar isi</span></div><div class="stat"><strong>96 Subbab</strong><span>Topik yang dapat dibuka satu per satu</span></div><div class="stat"><strong>37 SA</strong><span>Standar Audit yang dipelajari</span></div><div class="stat"><strong>25 Kasus</strong><span>Studi kasus terpadu</span></div></div>
 <div class="section-head"><div><h2>Mulai dari materi</h2><p>Pilih bab atau Standar Audit yang ingin dipelajari.</p></div></div><div class="grid2">
 <button class="tile" onclick="openChapter('I')"><h3>Bab I · Peraturan dan Perundangan, Standar dan Etika Profesi</h3><p>Bab ini membangun dasar pemahaman mengenai jasa asurans, audit laporan keuangan historis, tanggung jawab pihak-pihak terkait, fraud, kepatuhan, pihak berelasi, pencucian uang,…</p><small>40 subbab tersedia · Buka bab ↗</small></button><button class="tile" onclick="openChapter('II')"><h3>Bab II · Isu Terkini</h3><p>Bab II membahas perubahan teknologi dalam audit dan kesenjangan ekspektasi pengguna laporan keuangan. Pokok pentingnya adalah membedakan tanggung jawab auditor dan manajemen s…</p><small>9 subbab tersedia · Buka bab ↗</small></button><button class="tile" onclick="openChapter('III')"><h3>Bab III · Penerimaan dan Pengelolaan Perikatan Asurans dan Perikatan Audit atas Laporan Keuangan Historis</h3><p>Bab III membahas keputusan menerima perikatan, proses tender, kesepakatan ketentuan, surat perikatan, dan pengelolaan mutu. Poin kunci adalah menguji apakah perikatan dapat di…</p><small>17 subbab tersedia · Buka bab ↗</small></button><button class="tile" onclick="openChapter('IV')"><h3>Bab IV · Perencanaan Perikatan Asurans dan Perikatan Audit atas Laporan Keuangan Historis</h3><p>Bab IV memetakan proses perencanaan dari strategi dan rencana audit, materialitas, prosedur analitis, kelangsungan usaha, pemahaman entitas, penilaian risiko, sampai pendekata…</p><small>30 subbab tersedia · Buka bab ↗</small></button>
@@ -255,6 +267,80 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
   <a href="https://web.iaiglobal.or.id/assets/materi/Sertifikasi/silabus/Pemutakhiran%20Silabus%20Ujian%20CA%202024%20%28Profesional%29.pdf" target="_blank" rel="noopener">Silabus Ujian CA Tingkat Profesional ↗</a>
  </div>
  <div class="callout"><b>Perbedaan penting:</b> PSAK 118 serta PSPK 1 dan PSPK 2 adalah standar pelaporan oleh entitas. Standar/perikatan asurans mengatur pekerjaan praktisi yang memberikan keyakinan atas informasi. Audit laporan keuangan tidak otomatis mencakup seluruh pengungkapan keberlanjutan. Draf Eksposur SAKb 5000 di tautan IAPI harus diperlakukan sebagai draf sampai ada pengesahan final yang berlaku.</div>
+</section>
+
+<section class="page" id="fokus-ujian">
+ <div class="hero" style="margin-bottom:18px">
+  <div class="eyebrow">Latihan terarah · Audit & Assurance</div>
+  <h1>Fokus Materi Ujian</h1>
+  <p>Bank soal tambahan yang melatih topik yang kamu dapatkan dari pengalaman peserta ujian: information risk, tanggung jawab, pihak berelasi, subsequent events, audit grup/konsolidasi, dan going concern.</p>
+  <div class="actions"><span class="pill">9 pilihan ganda</span><span class="pill">6 esai analitis</span><span class="pill">5 studi kasus terpadu</span></div>
+ </div>
+ <div class="callout">
+  <b>Catatan penting:</b> Materi ini adalah latihan tambahan berdasarkan cerita pengalaman satu peserta dan pemetaan ke Silabus CA IAI 2024. Ini bukan kisi-kisi resmi, bukan prediksi soal, dan tidak menjamin topik yang sama keluar di ujian berikutnya. Silabus resmi tetap menjadi acuan utama.
+ </div>
+ <div class="section-head"><div><h2>Padanan nomor PSAK lama dan sekarang</h2><p>Kenali dua penomoran agar catatan lama dan referensi terbaru tidak tertukar.</p></div></div>
+ <div class="panel" style="overflow:auto">
+  <table class="focus-psak-table">
+   <thead><tr><th>Nomor lama yang mungkin disebut</th><th>Nomor sekarang</th><th>Judul standar</th><th>Hubungan dengan audit</th></tr></thead>
+   <tbody>
+    <tr><td>PSAK 7</td><td><b>PSAK 224</b></td><td>Pengungkapan Pihak-Pihak Berelasi</td><td>SA 550 · Identifikasi, pengujian transaksi, saldo, dan pengungkapan pihak berelasi.</td></tr>
+    <tr><td>PSAK 8</td><td><b>PSAK 210</b></td><td>Peristiwa Setelah Periode Pelaporan</td><td>SA 560 · Penilaian peristiwa penyesuai dan nonpenyesuai serta respons auditor.</td></tr>
+    <tr><td>PSAK 65</td><td><b>PSAK 110</b></td><td>Laporan Keuangan Konsolidasian</td><td>SA 600 · Audit grup, komponen, proses konsolidasi, dan bukti dari auditor komponen.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="callout">
+  <b>Catatan penomoran:</b> Perubahan nomenklatur PSAK berlaku efektif 1 Januari 2024. Materi lama, modul lama, atau catatan peserta mungkin masih memakai nomor 7, 8, dan 65. Untuk belajar dengan referensi terkini, gunakan nomor 224, 210, dan 110. Fokus pada substansi persyaratan dan pastikan edisi standar yang dipakai sesuai periode pelaporan.
+ </div>
+ <div class="section-head"><div><h2>Peta standar yang perlu dikuasai</h2><p>Gunakan standar ini bersama-sama ketika membedah kasus, bukan hanya menghafal nomornya.</p></div></div>
+ <div class="grid2">
+  <div class="panel"><h3>SA 210 · Persetujuan ketentuan audit</h3><p>Prasyarat audit, tanggung jawab manajemen, akses informasi, perubahan ruang lingkup, dan surat perikatan.</p></div>
+  <div class="panel"><h3>SA 315 dan SA 330 · Risiko dan respons</h3><p>Memahami entitas, sistem, proses dan pengendalian; menilai risiko salah saji; memilih sifat, saat, dan luas respons audit.</p></div>
+  <div class="panel"><h3>SA 550 · Pihak berelasi</h3><p>Identifikasi hubungan, transaksi tidak biasa, tujuan bisnis, risiko fraud, dan kecukupan pengungkapan PSAK 224.</p></div>
+  <div class="panel"><h3>SA 560 · Peristiwa setelah tanggal pelaporan</h3><p>Bedakan kondisi yang sudah ada pada tanggal pelaporan dari kondisi baru; hubungkan perlakuan PSAK 210 dengan kewajiban auditor.</p></div>
+  <div class="panel"><h3>SA 570 · Kelangsungan usaha</h3><p>Uji proyeksi, pinjaman, covenant, dukungan pendanaan, rencana manajemen, ketidakpastian material, dan pengungkapan.</p></div>
+  <div class="panel"><h3>SA 600, SA 700, dan SA 705</h3><p>Audit grup dan auditor komponen, pembentukan opini, serta dampak salah saji atau keterbatasan bukti terhadap opini.</p></div>
+ </div>
+ <div class="callout">
+  <b>Information risk:</b> Dalam modul ini istilah tersebut digunakan sebagai konsep risiko bahwa informasi bagi pengambil keputusan tidak akurat, tidak lengkap, bias, atau tidak dapat diandalkan. Audit independen membantu menguranginya, tetapi tidak menghilangkan seluruh risiko. Dalam Silabus CA 2024, kompetensi terkait muncul melalui keandalan sistem pelaporan, data dan analisis, risiko audit, bukti, serta opini auditor; istilah ini bukan nomor SA tersendiri.
+ </div>
+ <div class="callout">
+  <b>Pembaruan versi standar untuk diperiksa:</b> SA 315 (Revisi) yang dipublikasikan IAPI merupakan revisi atas SA 315 (Revisi 2021); SA 550, SA 560, dan SA 570 tersedia dalam versi Revisi 2021; SA 600 yang disahkan IAPI pada 16 Juli 2025 berlaku untuk audit grup dengan periode yang dimulai pada atau setelah 31 Desember 2025. Untuk ujian Januari 2027, pelajari versi yang ditetapkan untuk periode yang ditanyakan di soal.
+ </div>
+ <div class="practice-tabs" role="tablist" aria-label="Jenis latihan fokus ujian">
+  <button class="practice-tab active" data-focus-tab="mcq">Pilihan Ganda <span>9 soal</span></button>
+  <button class="practice-tab" data-focus-tab="essay">Esai <span>6 soal</span></button>
+  <button class="practice-tab" data-focus-tab="case">Studi Kasus <span>5 kasus</span></button>
+ </div>
+ <div id="focusMcqPanel" class="practice-panel active">
+  <div class="section-head"><div><h2>Uji pemahaman</h2><p>Jawab seluruh sembilan soal terlebih dahulu. Kunci dan pembahasan akan terbuka setelah sesi dikumpulkan.</p></div></div>
+  <div id="focusMcqProgress" class="quiz-result">Terjawab: 0/9 soal</div>
+  <div id="focusMcqResult" class="quiz-result" aria-live="polite" hidden></div>
+  <div id="focusMcqList" class="question-list"></div>
+  <div class="session-actions"><span class="practice-footnote">Kumpulkan setelah semua soal terisi untuk melihat skor dan pembahasan.</span><div><button id="focusMcqReset" class="practice-action secondary" type="button">Reset jawaban</button> <button id="focusMcqFinish" class="practice-action" type="button" disabled>Kumpulkan & tampilkan kunci</button></div></div>
+ </div>
+ <div id="focusEssayPanel" class="practice-panel">
+  <div class="section-head"><div><h2>Esai analitis</h2><p>Enam soal yang menuntut penjelasan konsep, penggunaan standar, penerapan, dan kesimpulan.</p></div></div>
+  <div id="focusEssayProgress" class="quiz-result">Jawaban ditulis: 0/6 · pembahasan dibuka: 0/6</div>
+  <div class="callout"><b>Petunjuk:</b> Tulis jawabanmu terlebih dahulu (minimal 40 karakter). Contoh jawaban dan poin pembahasan baru akan terlihat setelah kamu mengirim jawaban.</div>
+  <div id="focusEssayList" class="essay-list"></div>
+ </div>
+ <div id="focusCasePanel" class="practice-panel">
+  <div class="section-head"><div><h2>Studi kasus terpadu</h2><p>Lima kasus dengan beberapa tugas analisis dan jawaban model yang lengkap.</p></div></div>
+  <div id="focusCaseProgress" class="quiz-result">Analisis ditulis: 0/5 · jawaban model dibuka: 0/5</div>
+  <div class="callout"><b>Petunjuk:</b> Tulis analisis minimal 80 karakter. Hubungkan fakta, risiko, asersi, PSAK/SA yang berlaku, prosedur, bukti, serta kesimpulan sebelum membuka jawaban model.</div>
+  <div id="focusCaseList" class="case-list"></div>
+ </div>
+ <div class="section-head"><div><h2>Referensi resmi</h2><p>Untuk mengecek silabus, penomoran PSAK, serta versi Standar Audit.</p></div></div>
+ <div class="dl-grid">
+  <a href="https://web.iaiglobal.or.id/Sertifikasi-IAI/Silabus%20Ujian%20CA" target="_blank" rel="noopener">Silabus Ujian CA – IAI ↗</a>
+  <a href="https://web.iaiglobal.or.id/SAK-IAI/PSAK%2520Umum" target="_blank" rel="noopener">Daftar PSAK Umum – IAI ↗</a>
+  <a href="https://web.iaiglobal.or.id/PSAK-Umum/12" target="_blank" rel="noopener">PSAK 224 – Pihak-Pihak Berelasi ↗</a>
+  <a href="https://web.iaiglobal.or.id/PSAK-Umum/53" target="_blank" rel="noopener">PSAK 110 – Laporan Keuangan Konsolidasian ↗</a>
+  <a href="https://iapi.or.id/standar-profesional-akuntan-publik/" target="_blank" rel="noopener">Daftar Standar Audit – IAPI ↗</a>
+  <a href="https://iapi.or.id/sa315-revisi24/" target="_blank" rel="noopener">SA 315 (Revisi) – IAPI ↗</a>
+ </div>
 </section>
 
 <section class="page" id="flashcards">
@@ -344,9 +430,11 @@ footer{padding:22px;text-align:center;color:#8794a2;font-size:11px;border-top:1p
 <script src="./practice-engine.js"></script>
 <script src="./isu-terkini-2027.js"></script>
 <script src="./isu-terkini-engine.js"></script>
+<script src="./fokus-ujian-aa.js"></script>
+<script src="./fokus-ujian-engine.js"></script>
 <dialog id="detail"><div class="modal-head"><span id="mCode" class="code"></span><button class="modal-close" id="mClose">Tutup ✕</button><h2 id="mTitle"></h2></div><div class="modal-body" id="mBody"></div><div class="modal-foot"><small>Gunakan naskah sumber dan standar yang berlaku untuk pendalaman.</small><button id="mDone">Selesai</button></div></dialog>
 <script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal','isu-terkini':'Isu Terkini 2027'})[id];window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=({home:'Dashboard',book:'Pembahasan Buku',sa:'Standar Audit',flashcards:'Hafalan SA',practice:'Latihan Soal','isu-terkini':'Isu Terkini 2027','fokus-ujian':'Fokus Materi Ujian'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function openChapter(id){showPage('book');const el=document.getElementById('chapter-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 const dlg=document.getElementById('detail'),mCode=document.getElementById('mCode'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody');
